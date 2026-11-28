@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Computes the next immutable calendar version for an image release.
+# Computes the next immutable calendar or upstream-based image release version.
 #
 # Added as part of the Docker tag strategy work: downstream Kubernetes Renovate
 # needs a monotonically increasing version to track. The contract is:
@@ -34,24 +34,42 @@
 # repository is made private, and makes a 404 really mean "no such repository".
 #
 # Usage:
-#   DOCKERHUB_USERNAME=... DOCKERHUB_TOKEN=... next-version.sh <dockerhub-repo> [arch]
+#   DOCKERHUB_USERNAME=... DOCKERHUB_TOKEN=... next-version.sh <dockerhub-repo> [arch] [--upstream <version>]
 #
 # Examples:
 #   next-version.sh anthonysautomations/tinyproxy          # multi-arch stream
 #   next-version.sh anthonysautomations/tinyproxy arm64     # single-arch stream
+#   next-version.sh anthonysautomations/nextcloud --upstream 34.0.6
 #
 # Prints the new version (without the arch suffix) to stdout. All diagnostics go
 # to stderr so the caller can capture stdout directly.
 
 set -euo pipefail
 
-if [[ $# -lt 1 || $# -gt 2 ]]; then
-    echo "usage: $(basename "$0") <dockerhub-repo> [arch]" >&2
+if [[ $# -lt 1 || $# -gt 4 ]]; then
+    echo "usage: $(basename "$0") <dockerhub-repo> [arch] [--upstream <version>]" >&2
     exit 2
 fi
 
 repo=$1
-arch=${2:-}
+shift
+arch=
+upstream=
+if [[ $# -gt 0 && $1 != --upstream ]]; then
+    arch=$1
+    shift
+fi
+if [[ $# -gt 0 ]]; then
+    if [[ $# -ne 2 || $1 != --upstream || ! $2 =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "error: expected --upstream followed by a numeric major.minor.patch tag" >&2
+        exit 2
+    fi
+    upstream=$2
+fi
+if [[ -n ${arch} && ! ${arch} =~ ^[a-z0-9]+$ ]]; then
+    echo "error: invalid architecture suffix: ${arch}" >&2
+    exit 2
+fi
 suffix=${arch:+-${arch}}
 
 for dep in curl jq; do
@@ -96,53 +114,66 @@ fi
 printf 'header = "Authorization: Bearer %s"\n' "${jwt}" > "${curl_auth}"
 
 date_part=$(date -u +'%Y.%m.%d')
+prefix=${upstream:-${date_part}}
 
 # Docker Hub's tag listing supports a substring `name` filter, so only the
-# handful of tags already published for today are fetched rather than the whole
-# (ever growing) tag history.
-list_url="https://hub.docker.com/v2/repositories/${repo}/tags?page_size=100&name=${date_part}."
-
-list_status=$(curl -sS -K "${curl_auth}" --retry 3 --retry-delay 2 -o "${body_file}" -w '%{http_code}' "${list_url}") \
-    || { echo "error: could not reach Docker Hub to list existing tags for ${repo}" >&2; exit 1; }
-
-case "${list_status}" in
-    200)
-        if ! jq -e '
-            .results
-            | type == "array"
-                and all(.[]; type == "object" and (.name | type == "string"))
-        ' "${body_file}" >/dev/null 2>&1; then
-            echo "error: malformed tag-listing response from Docker Hub for ${repo} (HTTP 200 but invalid response body)" >&2
-            exit 1
-        fi
-        ;;
-    404)
-        # First-ever build: the repository does not exist yet, so there are no
-        # tags to list. This is the only failure-shaped response treated as
-        # "empty" - everything else below is fatal - and it is trustworthy only
-        # because the request was authenticated.
-        echo '{"results":[]}' > "${body_file}"
-        ;;
-    *)
-        echo "error: could not list existing tags for ${repo} (HTTP ${list_status})" >&2
-        exit 1
-        ;;
-esac
+# relevant tags are fetched rather than the whole (ever growing) tag history.
+list_url="https://hub.docker.com/v2/repositories/${repo}/tags?page_size=100&name=${prefix}"
 
 highest=0
-# Escape the dots so the date is matched literally rather than as wildcards.
-pattern="^${date_part//./\\.}\\.([0-9]+)${suffix}$"
-while IFS= read -r name; do
-    [[ -n ${name} ]] || continue
-    if [[ ${name} =~ ${pattern} ]]; then
-        seq=${BASH_REMATCH[1]}
-        if (( seq > highest )); then
-            highest=${seq}
-        fi
-    fi
-done < <(jq -r '.results[]?.name // empty' "${body_file}")
+bare_exists=false
+first_page=true
+pattern="^${prefix//./\\.}\\.([0-9]+)${suffix}$"
+while [[ -n ${list_url} ]]; do
+    list_status=$(curl -sS -K "${curl_auth}" --retry 3 --retry-delay 2 -o "${body_file}" -w '%{http_code}' "${list_url}") \
+        || { echo "error: could not reach Docker Hub to list existing tags for ${repo}" >&2; exit 1; }
 
-version="${date_part}.$(( highest + 1 ))"
+    case "${list_status}" in
+        200)
+            if ! jq -e --arg tags_url "https://hub.docker.com/v2/repositories/${repo}/tags?" '
+                has("next") and (.results | type == "array"
+                    and all(.[]; type == "object" and (.name | type == "string")))
+                and (.next == null or (.next | type == "string" and startswith($tags_url)))
+            ' "${body_file}" >/dev/null 2>&1; then
+                echo "error: malformed tag-listing response from Docker Hub for ${repo} (HTTP 200 but invalid response body)" >&2
+                exit 1
+            fi
+            ;;
+        404)
+            # Only an authenticated first-page 404 means an absent repository.
+            if [[ ${first_page} != true ]]; then
+                echo "error: Docker Hub tag listing disappeared during pagination" >&2
+                exit 1
+            fi
+            echo '{"results":[],"next":null}' > "${body_file}"
+            ;;
+        *)
+            echo "error: could not list existing tags for ${repo} (HTTP ${list_status})" >&2
+            exit 1
+            ;;
+    esac
+
+    while IFS= read -r name; do
+        [[ -n ${name} ]] || continue
+        if [[ -n ${upstream} && ${name} == "${prefix}${suffix}" ]]; then
+            bare_exists=true
+        fi
+        if [[ ${name} =~ ${pattern} ]]; then
+            seq=${BASH_REMATCH[1]}
+            if (( 10#${seq} > highest )); then
+                highest=$((10#${seq}))
+            fi
+        fi
+    done < <(jq -r '.results[]?.name // empty' "${body_file}")
+    list_url=$(jq -r '.next // empty' "${body_file}")
+    first_page=false
+done
+
+if [[ -n ${upstream} && ${bare_exists} == false && ${highest} -eq 0 ]]; then
+    version=${upstream}
+else
+    version="${prefix}.$(( highest + 1 ))"
+fi
 tag="${version}${suffix}"
 
 # Release tags are immutable. Verify the computed tag really is unused before

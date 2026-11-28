@@ -8,6 +8,7 @@
 #
 # Tags published here:
 #   <YYYY>.<MM>.<DD>.<N>   immutable release manifest, this is what k8s pins
+#   <upstream>[.<N>]       Nextcloud's immutable release manifest
 #   latest                 moving alias, convenience only - never deploy it
 #
 # Architecture safety is the reason for the three-job shape. Each architecture
@@ -79,7 +80,12 @@ jobs:
           # Every job rebuilds it from env.DOCKERHUB_NAMESPACE and inputs.service instead.
           repo="${{ env.DOCKERHUB_NAMESPACE }}/${{ inputs.service }}"
           # No arch argument: allocate from the unsuffixed, multi-arch stream.
-          version=$(./scripts/next-version.sh "${repo}")
+          if [[ '${{ inputs.service }}' == nextcloud ]]; then
+            base_image=$(awk '$1 == "FROM" { print $2; exit }' nextcloud/Dockerfile)
+            version=$(./scripts/next-version.sh "${repo}" --upstream "${base_image##*:}")
+          else
+            version=$(./scripts/next-version.sh "${repo}")
+          fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
       - name: Collect image metadata

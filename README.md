@@ -1,20 +1,25 @@
 # basic-services
 
-Service images (`exim`, `postfix`, `tinyproxy`, `transmission`, `sandbox-browser`, `devbox`) published to
+Service images (`exim`, `postfix`, `tinyproxy`, `transmission`, `sandbox-browser`, `devbox`, `nextcloud`) published to
 DockerHub under the `anthonysautomations` namespace.
 
 The source here changes very rarely. Almost every release is a rebuild that picks
-up newer Alpine packages, produced without human review. The tag strategy below
+up newer upstream images or packages, produced without human review. The tag strategy below
 exists so a separate Kubernetes repository can track these rebuilds safely with
 its own Renovate.
 
 > **Note:** the `latest` tag is published again, now as a multi-architecture
 > manifest, after a period in which only architecture-suffixed tags were
 > produced. It remains a convenience alias only; deploy an immutable
-> `<YYYY>.<MM>.<DD>.<N>` tag instead (see [Consuming these images from
+> `<YYYY>.<MM>.<DD>.<N>` tag instead (Nextcloud uses upstream-based tags;
+> see [its README](nextcloud/README.md) and [Consuming these images from
 > Kubernetes](#consuming-these-images-from-kubernetes)).
 
 ## Tag contract
+
+The following calendar tag contract applies to every service **except
+Nextcloud**, which uses the upstream tag followed by an optional rebuild
+sequence. See [nextcloud/README.md](nextcloud/README.md).
 
 ```text
 <YYYY>.<MM>.<DD>.<N>      e.g. 2026.07.30.1
@@ -105,7 +110,8 @@ var or label alone.
 
 `.github/workflows/build-image.yml` is a reusable workflow; the per-service
 workflows (`build-exim.yml`, `build-postfix.yml`, `build-tinyproxy.yml`,
-`build-transmission.yml`, `build-sandbox-browser.yml`, `build-devbox.yml`)
+`build-transmission.yml`, `build-sandbox-browser.yml`, `build-devbox.yml`,
+`build-nextcloud.yml`)
 supply the inputs and triggers, and `ci.yml` invokes them on relevant path
 changes. Each also runs weekly and on manual dispatch.
 
@@ -128,7 +134,8 @@ rather than an amd64-only one.
 architectures **without publishing**. It is manually dispatchable and is what the
 Renovate workflow triggers on dependency branches, so a base-image bump is built
 for every architecture before it merges without ever allocating a release
-version from an unmerged branch.
+version from an unmerged branch. It also smoke-tests Nextcloud installation and
+app persistence on both architectures.
 
 ## Out-of-band single-architecture builds
 
@@ -164,7 +171,8 @@ acceptable (e.g. local experimentation, never for an audited release).
 
 `.github/workflows/renovate.yml` runs a self-hosted Renovate weekly (Friday
 03:00 UTC) and on manual dispatch, keeping pinned base images, the Playwright npm
-package paired with sandbox-browser and devbox, the tools pinned in the devbox Dockerfile, and GitHub Actions versions current.
+package paired with sandbox-browser and devbox, the tools pinned in the devbox
+Dockerfile, Nextcloud app releases and checksums, and GitHub Actions versions current.
 
 It authenticates with the built-in `GITHUB_TOKEN`; no secret is needed. Three
 consequences follow from that:

@@ -13,10 +13,29 @@
   "prHourlyLimit": 0,
   "rebaseWhen": "behind-base-branch",
   "separateMajorMinor": false,
+  "customDatasources": {
+    "nextcloud-app": {
+      "defaultRegistryUrlTemplate": "https://api.github.com/repos/{{{packageName}}}/releases?per_page=100",
+      "format": "json",
+      "transformTemplates": [
+        "{\"releases\": [$[draft = false and prerelease = false and $match(tag_name, /^v[0-9]+\\.[0-9]+\\.[0-9]+$/)].($release := $; $app := $substringAfter('{{{packageName}}}', '/'); $name := $app = 'tasks' ? 'tasks.tar.gz' : $app & '-' & $release.tag_name & '.tar.gz'; $asset := $release.assets[name = $name and $type(digest) = 'string' and $match(digest, /^sha256:[a-f0-9]{64}$/)]; $exists($asset) ? {'version': $substring($release.tag_name, 1), 'digest': $substring($asset.digest, 7)} : [])]}"
+      ]
+    }
+  },
   "labels": [
     "dependencies"
   ],
   "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update Nextcloud app releases and their SHA-256 hashes together from GitHub release assets.",
+      "managerFilePatterns": ["/^nextcloud\\/apps\\.txt$/"],
+      "matchStrings": [
+        "(?<depName>[a-z]+) (?<packageName>nextcloud(?:-releases)?\\/[a-z]+) (?<currentValue>\\d+\\.\\d+\\.\\d+) (?<currentDigest>[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "custom.nextcloud-app",
+      "versioningTemplate": "semver"
+    },
     {
       "customType": "regex",
       "description": "Keep the sandbox-browser and devbox Playwright npm package aligned with its base image tag. The npm registry and the MCR tag list release independently, so looking this up on the npm datasource would let the two pins drift to different versions; Playwright resolves browsers by revision, so that drift builds cleanly and only fails at runtime. Driving this pin from the same docker tag list as the FROM line (with the 'v'/'-noble' decoration stripped) means both updates resolve to the same version or neither moves.",
@@ -60,6 +79,12 @@
         "alpine"
       ],
       "automerge": true
+    },
+    {
+      "description": "Track the official Nextcloud Apache image using its upstream major.minor.patch tags.",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["nextcloud"],
+      "versioning": "docker"
     },
     {
       "description": "GitHub Actions updates are listed on the dependency dashboard instead of raising branches: GITHUB_TOKEN has no 'workflow' scope, so pushing a change under .github/workflows is rejected and the run would fail on every attempt. Tick an item on the dashboard only if you intend to apply that bump by hand. Surfacing them at all requires GITHUB_COM_TOKEN in the workflow: authenticating the platform does not authenticate the github.com datasource, and without it every github-tags lookup is skipped as 'github-token-required', so nothing ever reaches the dashboard to tick.",

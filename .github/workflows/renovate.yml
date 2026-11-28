@@ -70,6 +70,14 @@ jobs:
             "ghcr.io/renovatebot/renovate:${RENOVATE_IMAGE_TAG}" \
             renovate-config-validator --strict
 
+      - name: Test Nextcloud app updates
+        run: |
+          docker run --rm \
+            --volume "${{ github.workspace }}:/workspace:ro" \
+            --entrypoint /usr/local/renovate/node \
+            "ghcr.io/renovatebot/renovate:${RENOVATE_IMAGE_TAG}" \
+            /workspace/nextcloud/test-renovate.mjs
+
       - name: Run Renovate
         # v46 is the first line that runs on node24; v43 ran on node20, which
         # the runners now warn about as deprecated.
@@ -95,6 +103,11 @@ jobs:
           # resolve - so Actions updates alone go missing and nothing ever
           # reaches the dependency dashboard.
           GITHUB_COM_TOKEN: ${{ github.token }}
+          # The Nextcloud app custom datasource calls the GitHub API directly;
+          # GITHUB_COM_TOKEN only creates a host rule for the github datasource.
+          # Authenticate those custom requests too, to avoid the low anonymous
+          # API rate limit shared by hosted runners.
+          RENOVATE_HOST_RULES: '[{"hostType":"custom","matchHost":"https://api.github.com/","token":"${{ github.token }}"}]'
         with:
           renovate-version: ${{ env.RENOVATE_IMAGE_TAG }}
           # Same as the action's default allow-list (RENOVATE_*, LOG_LEVEL,

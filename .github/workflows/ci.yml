@@ -8,6 +8,12 @@ on:
       - main
 
 jobs:
+  test-version-allocation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/test_next_version.py
+
   detect-changes:
     runs-on: ubuntu-latest
     outputs:
@@ -17,6 +23,7 @@ jobs:
       transmission: ${{ steps.changes.outputs.transmission }}
       sandbox-browser: ${{ steps.changes.outputs.sandbox-browser }}
       devbox: ${{ steps.changes.outputs.devbox }}
+      nextcloud: ${{ steps.changes.outputs.nextcloud }}
     
     steps:
       - name: Checkout repository
@@ -41,6 +48,8 @@ jobs:
               - 'sandbox-browser/**'
             devbox:
               - 'devbox/**'
+            nextcloud:
+              - 'nextcloud/**'
 
   build-exim:
     needs: detect-changes
@@ -78,9 +87,15 @@ jobs:
     uses: ./.github/workflows/build-devbox.yml
     secrets: inherit
 
+  build-nextcloud:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.nextcloud == 'true'
+    uses: ./.github/workflows/build-nextcloud.yml
+    secrets: inherit
+
   summary:
     runs-on: ubuntu-latest
-    needs: [detect-changes, build-exim, build-postfix, build-tinyproxy, build-transmission, build-sandbox-browser, build-devbox]
+    needs: [detect-changes, build-exim, build-postfix, build-tinyproxy, build-transmission, build-sandbox-browser, build-devbox, build-nextcloud]
     if: always()
     
     steps:
@@ -94,6 +109,7 @@ jobs:
           echo "- **transmission:** ${{ needs.detect-changes.outputs.transmission }}" >> $GITHUB_STEP_SUMMARY
           echo "- **sandbox-browser:** ${{ needs.detect-changes.outputs.sandbox-browser }}" >> $GITHUB_STEP_SUMMARY
           echo "- **devbox:** ${{ needs.detect-changes.outputs.devbox }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **nextcloud:** ${{ needs.detect-changes.outputs.nextcloud }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Build Status" >> $GITHUB_STEP_SUMMARY
           echo "- **exim:** ${{ needs.build-exim.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
@@ -102,3 +118,4 @@ jobs:
           echo "- **transmission:** ${{ needs.build-transmission.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **sandbox-browser:** ${{ needs.build-sandbox-browser.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **devbox:** ${{ needs.build-devbox.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **nextcloud:** ${{ needs.build-nextcloud.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY

@@ -2,6 +2,8 @@
 
 A portable description of the tag strategy used by this repository, written so it
 can be re-implemented for a different product without reading the code.
+Nextcloud is an exception: it follows the upstream tag and appends a rebuild
+sequence only when needed. See [its README](../nextcloud/README.md).
 
 ---
 

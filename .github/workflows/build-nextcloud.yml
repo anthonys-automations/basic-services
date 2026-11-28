@@ -1,0 +1,14 @@
+name: Build and Publish Nextcloud
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 0'
+  workflow_call:
+
+jobs:
+  build-and-publish:
+    uses: ./.github/workflows/build-image.yml
+    with:
+      service: nextcloud
+    secrets: inherit

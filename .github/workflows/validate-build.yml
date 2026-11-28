@@ -1,4 +1,4 @@
-# Build-only validation of every service image.
+# Build validation of every service image, plus Nextcloud runtime smoke tests.
 #
 # Added so Renovate branches get a real check result. The bot authenticates
 # with GITHUB_TOKEN, whose pushes and pull requests never start a workflow run,
@@ -24,6 +24,12 @@ permissions:
   contents: read
 
 jobs:
+  test-version-allocation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/test_next_version.py
+
   validate:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
@@ -31,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [exim, postfix, tinyproxy, transmission, sandbox-browser, devbox]
+        service: [exim, postfix, tinyproxy, transmission, sandbox-browser, devbox, nextcloud]
         platform: [linux/amd64, linux/arm64]
         # Matched on `platform` so each combination gains the right runner,
         # rather than adding standalone jobs.
@@ -55,7 +61,13 @@ jobs:
           file: ./${{ matrix.service }}/Dockerfile
           platforms: ${{ matrix.platform }}
           push: false
+          load: ${{ matrix.service == 'nextcloud' }}
+          tags: ${{ matrix.service }}:validate
           # Mirrors the build arg used by the publishing workflow so a missing
           # or renamed ARG is caught here rather than at release time.
           build-args: |
             GIT_COMMIT=${{ github.sha }}
+
+      - name: Test Nextcloud startup and persistence
+        if: matrix.service == 'nextcloud'
+        run: bash nextcloud/test-image.sh nextcloud:validate

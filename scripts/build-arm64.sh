@@ -9,6 +9,7 @@
 #
 # Tags published:
 #   <YYYY>.<MM>.<DD>.<N>-arm64   immutable, arm64-only
+#   <upstream>[.<N>]-arm64       Nextcloud's immutable, arm64-only release
 #   latest-arm64                 moving alias, convenience only - never deploy it
 #
 # The arch suffix is what makes this safe to run: a single-architecture build
@@ -133,7 +134,12 @@ fi
 # ---------------------------------------------------------------------------
 # Release identity
 # ---------------------------------------------------------------------------
-version=$("${script_dir}/next-version.sh" "${repo}" "${arch}")
+if [[ ${service} == nextcloud ]]; then
+    base_image=$(awk '$1 == "FROM" { print $2; exit }' "${dockerfile}")
+    version=$("${script_dir}/next-version.sh" "${repo}" "${arch}" --upstream "${base_image##*:}")
+else
+    version=$("${script_dir}/next-version.sh" "${repo}" "${arch}")
+fi
 tag="${version}-${arch}"
 
 # ---------------------------------------------------------------------------
