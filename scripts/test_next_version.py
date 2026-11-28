@@ -64,6 +64,29 @@ print(status, end='')
         result = self.allocate(pages, "arm64", "--upstream", "34.0.6")
         self.assertEqual((result.returncode, result.stdout.strip()), (0, "34.0.6.9"), result.stderr)
 
+    def test_upstream_variant_first_release_and_rebuilds(self):
+        upstream = "35.0.2-fpm-alpine"
+        for names, arch, expected in [
+            ([], None, upstream),
+            ([upstream], None, f"{upstream}.1"),
+            ([upstream, f"{upstream}.2", f"{upstream}.12", "35.0.2-fpm-alpine3.24.99",
+              f"{upstream}.13-arm64"], None, f"{upstream}.13"),
+            ([f"{upstream}-arm64", f"{upstream}.4-arm64", f"{upstream}.20"],
+             "arm64", f"{upstream}.5"),
+        ]:
+            with self.subTest(names=names, arch=arch):
+                pages = {"1": {"results": [{"name": n} for n in names], "next": None}}
+                args = ([arch] if arch else []) + ["--upstream", upstream]
+                result = self.allocate(pages, *args)
+                self.assertEqual((result.returncode, result.stdout.strip()), (0, expected), result.stderr)
+
+    def test_rejects_too_long_resulting_tag(self):
+        upstream = "35.0.2-" + "a" * 120
+        pages = {"1": {"results": [{"name": upstream}], "next": None}}
+        result = self.allocate(pages, "--upstream", upstream)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("exceeds 128 characters", result.stderr)
+
     def test_calendar_stream_still_increments(self):
         today = datetime.now(timezone.utc).strftime("%Y.%m.%d")
         pages = {"1": {"results": [{"name": f"{today}.2"}, {"name": f"{today}.4-arm64"}], "next": None}}

@@ -40,7 +40,7 @@ container=$(docker run -d \
             tar -xzf /tmp/old-forms.tar.gz -C /opt/nextcloud-apps
             touch /tmp/notes-fixture-ready
         fi
-        exec /entrypoint.sh apache2-foreground
+        exec /entrypoint.sh php-fpm
     ')
 
 wait_for_start() {

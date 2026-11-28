@@ -81,7 +81,7 @@
       "automerge": true
     },
     {
-      "description": "Track the official Nextcloud Apache image using its upstream major.minor.patch tags.",
+      "description": "Track the official Nextcloud image using its upstream version and variant tags.",
       "matchManagers": ["dockerfile"],
       "matchPackageNames": ["nextcloud"],
       "versioning": "docker"

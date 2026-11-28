@@ -39,7 +39,7 @@
 # Examples:
 #   next-version.sh anthonysautomations/tinyproxy          # multi-arch stream
 #   next-version.sh anthonysautomations/tinyproxy arm64     # single-arch stream
-#   next-version.sh anthonysautomations/nextcloud --upstream 34.0.6
+#   next-version.sh anthonysautomations/nextcloud --upstream 35.0.2-fpm-alpine
 #
 # Prints the new version (without the arch suffix) to stdout. All diagnostics go
 # to stderr so the caller can capture stdout directly.
@@ -60,8 +60,8 @@ if [[ $# -gt 0 && $1 != --upstream ]]; then
     shift
 fi
 if [[ $# -gt 0 ]]; then
-    if [[ $# -ne 2 || $1 != --upstream || ! $2 =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-        echo "error: expected --upstream followed by a numeric major.minor.patch tag" >&2
+    if [[ $# -ne 2 || $1 != --upstream || ! $2 =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9_][a-zA-Z0-9_.-]*)?$ ]]; then
+        echo "error: expected --upstream followed by a major.minor.patch tag with an optional variant" >&2
         exit 2
     fi
     upstream=$2
@@ -175,6 +175,10 @@ else
     version="${prefix}.$(( highest + 1 ))"
 fi
 tag="${version}${suffix}"
+if (( ${#tag} > 128 )); then
+    echo "error: resulting Docker tag exceeds 128 characters: ${tag}" >&2
+    exit 1
+fi
 
 # Release tags are immutable. Verify the computed tag really is unused before
 # handing it back, so a failed/partial listing above can never cause an existing

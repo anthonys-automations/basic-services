@@ -1,10 +1,12 @@
 # Nextcloud
 
-This image extends the official `nextcloud` Apache image. It bundles Notes,
+This image extends the official `nextcloud` FPM Alpine image. It bundles Notes,
 Calendar, Contacts, Forms, Preview Generator, Tasks, and
 Whiteboard as verified app-store release archives. See the
 [official image documentation](https://hub.docker.com/_/nextcloud/) for database,
 storage, reverse-proxy, upgrade, and environment configuration.
+The FPM image requires a separate web server configured to communicate with it
+over FastCGI.
 
 On startup the image installs the bundled apps and upgrades older copies in
 `/var/www/html/custom_apps` to the bundled versions, including their database
@@ -28,15 +30,15 @@ Whiteboard requires a separate
 [collaboration server](https://github.com/nextcloud/whiteboard#running-the-websocket-server)
 to save edits. Preview Generator also needs its background jobs configured.
 
-Release tags follow the exact upstream base tag, e.g. `34.0.6`, then
-`34.0.6.1`, `34.0.6.2`, etc. for rebuilds of that same base. Tags are immutable
+Release tags follow the exact upstream base tag, e.g. `35.0.2-fpm-alpine`, then
+`35.0.2-fpm-alpine.1`, `35.0.2-fpm-alpine.2`, etc. for rebuilds of that same base. Tags are immutable
 multi-architecture manifests; `latest` is a moving convenience alias. Manual
 arm64-only releases use an independent `-arm64` stream. For downstream
 Renovate, use:
 
 ```yaml
-# renovate: datasource=docker depName=anthonysautomations/nextcloud versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?:\.(?<build>\d+))?$
-image: anthonysautomations/nextcloud:34.0.6
+# renovate: datasource=docker depName=anthonysautomations/nextcloud versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<compatibility>fpm-alpine)(?:\.(?<build>\d+))?$
+image: anthonysautomations/nextcloud:35.0.2-fpm-alpine
 ```
 
 Nextcloud only supports upgrading one major version at a time; configure
