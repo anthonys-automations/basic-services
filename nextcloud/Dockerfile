@@ -1,4 +1,4 @@
-FROM nextcloud:35.0.2-fpm-alpine
+FROM nextcloud:35.0.3-fpm-alpine
 
 # These are app-store release archives, not source snapshots. Renovate updates
 # each version and its hash together.
