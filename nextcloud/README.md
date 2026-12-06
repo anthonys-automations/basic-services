@@ -1,7 +1,7 @@
 # Nextcloud
 
 This image extends the official `nextcloud` FPM Alpine image. It bundles Notes,
-Calendar, Contacts, Forms, Preview Generator, Tasks, and
+Calendar, Contacts, Forms, Preview Generator, Talk, Tasks, and
 Whiteboard as verified app-store release archives. See the
 [official image documentation](https://hub.docker.com/_/nextcloud/) for database,
 storage, reverse-proxy, upgrade, and environment configuration.
@@ -29,6 +29,9 @@ existing persistent installations; an administrator can remove them in Nextcloud
 Whiteboard requires a separate
 [collaboration server](https://github.com/nextcloud/whiteboard#running-the-websocket-server)
 to save edits. Preview Generator also needs its background jobs configured.
+Talk calls between users on different networks need a TURN server, and larger
+calls need the
+[High-performance backend](https://nextcloud-talk.readthedocs.io/en/latest/quick-install/).
 
 Release tags follow the exact upstream base tag, e.g. `35.0.2-fpm-alpine`, then
 `35.0.2-fpm-alpine.1`, `35.0.2-fpm-alpine.2`, etc. for rebuilds of that same base. Tags are immutable

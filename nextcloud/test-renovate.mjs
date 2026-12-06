@@ -13,8 +13,8 @@ const config = JSON.parse(await readFile('/workspace/renovate.json', 'utf8'));
 const content = await readFile('/workspace/nextcloud/apps.txt', 'utf8');
 const manager = config.customManagers.find((item) => item.datasourceTemplate === 'custom.nextcloud-app');
 const deps = extractPackageFile(content, 'nextcloud/apps.txt', manager).deps;
-assert.equal(deps.length, 7);
-assert.ok(!deps.some((dep) => dep.depName === 'spreed'));
+assert.equal(deps.length, 8);
+assert.ok(deps.some((dep) => dep.depName === 'spreed' && dep.packageName === 'nextcloud-releases/spreed'));
 
 const digest = 'a'.repeat(64);
 for (const [packageName, assetName] of [

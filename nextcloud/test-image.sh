@@ -62,9 +62,9 @@ wait_for_start() {
 
 wait_for_start 1
 docker exec -u www-data "${container}" php /var/www/html/occ app:list --output=json |
-    jq -e '(.disabled | has("notes") and has("calendar") and has("contacts") and has("forms") and has("previewgenerator") and has("tasks") and has("whiteboard") and (has("spreed") | not)) and (.enabled | has("spreed") | not)'
+    jq -e '.disabled | has("notes") and has("calendar") and has("contacts") and has("forms") and has("previewgenerator") and has("spreed") and has("tasks") and has("whiteboard")'
 
-for app in notes calendar contacts forms previewgenerator tasks whiteboard; do
+for app in notes calendar contacts forms previewgenerator spreed tasks whiteboard; do
     docker exec -u www-data "${container}" php /var/www/html/occ config:app:get "$app" installed_version | grep -q .
 done
 test "$(docker exec -u www-data "${container}" php /var/www/html/occ config:app:get notes installed_version)" = 6.0.0
@@ -101,5 +101,5 @@ docker exec -u www-data "${container}" php /var/www/html/occ maintenance:install
 docker restart "${container}" >/dev/null
 wait_for_start 2
 docker exec -u www-data "${container}" php /var/www/html/occ app:list --output=json |
-    jq -e '(.disabled | has("notes") and has("calendar") and has("contacts") and has("forms") and has("previewgenerator") and has("tasks") and has("whiteboard") and (has("spreed") | not)) and (.enabled | has("spreed") | not)'
+    jq -e '.disabled | has("notes") and has("calendar") and has("contacts") and has("forms") and has("previewgenerator") and has("spreed") and has("tasks") and has("whiteboard")'
 docker exec -u www-data "${container}" php /var/www/html/occ config:app:get notes installed_version | grep -q .
