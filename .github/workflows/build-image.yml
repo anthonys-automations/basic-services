@@ -8,7 +8,7 @@
 #
 # Tags published here:
 #   <YYYY>.<MM>.<DD>.<N>   immutable release manifest, this is what k8s pins
-#   <upstream>[.<N>]       Nextcloud's immutable release manifest
+#   <upstream>[.<N>]       Nextcloud's and nginx-modsecurity's immutable release manifest
 #   latest                 moving alias, convenience only - never deploy it
 #
 # Architecture safety is the reason for the three-job shape. Each architecture
@@ -80,9 +80,13 @@ jobs:
           # Every job rebuilds it from env.DOCKERHUB_NAMESPACE and inputs.service instead.
           repo="${{ env.DOCKERHUB_NAMESPACE }}/${{ inputs.service }}"
           # No arch argument: allocate from the unsuffixed, multi-arch stream.
-          if [[ '${{ inputs.service }}' == nextcloud ]]; then
-            base_image=$(awk '$1 == "FROM" { print $2; exit }' nextcloud/Dockerfile)
-            version=$(./scripts/next-version.sh "${repo}" --upstream "${base_image##*:}")
+          # These images follow their base's release, so the tag tells a
+          # consumer which upstream it carries (nginx-modsecurity's module only
+          # loads into that exact NGF/NGINX release).
+          if [[ '${{ inputs.service }}' == nextcloud || '${{ inputs.service }}' == nginx-modsecurity ]]; then
+            base_image=$(awk '$1 == "FROM" { print $2; exit }' '${{ inputs.service }}/Dockerfile')
+            upstream=${base_image%@*}
+            version=$(./scripts/next-version.sh "${repo}" --upstream "${upstream##*:}")
           else
             version=$(./scripts/next-version.sh "${repo}")
           fi

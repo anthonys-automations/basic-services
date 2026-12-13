@@ -1,0 +1,73 @@
+# Pipeline to build and publish the nginx-modsecurity image (linux/amd64 +
+# linux/arm64) to DockerHub: the NGINX Gateway Fabric data plane with the
+# ModSecurity v3 WAF module and the OWASP Core Rule Set.
+#
+# Renovate moves the NGF base, libmodsecurity, the NGINX connector and CRS, but
+# its merges are pushed with GITHUB_TOKEN and so never start ci.yml. Besides
+# the weekly rebuild every image gets, a daily run therefore releases any
+# change under nginx-modsecurity/ that the published image does not contain
+# yet, so a new NGF release is available here within a day of being merged.
+name: Build and Publish nginx-modsecurity
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    # Weekly unconditional rebuild (Alpine package fixes), like every image.
+    - cron: '0 0 * * 0'
+    # Daily check for merged but unreleased changes; runs after Renovate.
+    - cron: '30 4 * * *'
+
+  workflow_call:
+
+jobs:
+  changed:
+    if: github.event_name == 'schedule' && github.event.schedule == '30 4 * * *'
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.diff.outputs.build }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Compare with the published image
+        id: diff
+        run: |
+          set -euo pipefail
+          # build-image.yml stamps the source commit on every release index.
+          if manifest=$(docker buildx imagetools inspect --raw anthonysautomations/nginx-modsecurity:latest); then
+            revision=$(jq -r '.annotations["org.opencontainers.image.revision"] // empty' <<< "${manifest}")
+          else
+            revision=
+          fi
+
+          if [[ -z "${revision}" ]] || ! git cat-file -e "${revision}^{commit}" 2>/dev/null; then
+            echo "No comparable published revision; building."
+            build=true
+          elif git diff --quiet "${revision}" HEAD -- nginx-modsecurity/; then
+            echo "latest (${revision:0:7}) already contains every nginx-modsecurity/ change."
+            build=false
+          else
+            echo "nginx-modsecurity/ changed since the published ${revision:0:7}:"
+            git --no-pager log --oneline "${revision}..HEAD" -- nginx-modsecurity/
+            build=true
+          fi
+          echo "build=${build}" >> "$GITHUB_OUTPUT"
+
+  build-and-publish:
+    needs: changed
+    # `changed` only runs for the daily schedule; every other trigger builds.
+    if: always() && (needs.changed.result == 'skipped' || needs.changed.outputs.build == 'true')
+    uses: ./.github/workflows/build-image.yml
+    with:
+      service: nginx-modsecurity
+    secrets: inherit

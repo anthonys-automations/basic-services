@@ -59,6 +59,16 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: extractVersion=(?<extractVersion>\\S+))?\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)"
       ]
+    },
+    {
+      "customType": "regex",
+      "description": "nginx-modsecurity builds libmodsecurity, its NGINX connector, the OWASP CRS and the CRS Nextcloud plugin from git tags. Each tag ARG is followed by the commit it must resolve to, so Renovate moves both together (the github-tags digest is the tag's peeled commit) and the build refuses a tag that was re-pointed. The NGF base image itself is tracked by the dockerfile manager.",
+      "managerFilePatterns": [
+        "/^nginx-modsecurity\\/Dockerfile$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)\\s+ARG \\w+_COMMIT=(?<currentDigest>[a-f0-9]{40})"
+      ]
     }
   ],
   "packageRules": [

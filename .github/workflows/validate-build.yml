@@ -1,4 +1,5 @@
-# Build validation of every service image, plus Nextcloud runtime smoke tests.
+# Build validation of every service image, plus Nextcloud and nginx-modsecurity
+# runtime tests.
 #
 # Added so Renovate branches get a real check result. The bot authenticates
 # with GITHUB_TOKEN, whose pushes and pull requests never start a workflow run,
@@ -37,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [exim, postfix, tinyproxy, transmission, sandbox-browser, devbox, nextcloud]
+        service: [exim, postfix, tinyproxy, transmission, sandbox-browser, devbox, nextcloud, nginx-modsecurity]
         platform: [linux/amd64, linux/arm64]
         # Matched on `platform` so each combination gains the right runner,
         # rather than adding standalone jobs.
@@ -61,7 +62,7 @@ jobs:
           file: ./${{ matrix.service }}/Dockerfile
           platforms: ${{ matrix.platform }}
           push: false
-          load: ${{ matrix.service == 'nextcloud' }}
+          load: ${{ matrix.service == 'nextcloud' || matrix.service == 'nginx-modsecurity' }}
           tags: ${{ matrix.service }}:validate
           # Mirrors the build arg used by the publishing workflow so a missing
           # or renamed ARG is caught here rather than at release time.
@@ -71,3 +72,7 @@ jobs:
       - name: Test Nextcloud startup and persistence
         if: matrix.service == 'nextcloud'
         run: bash nextcloud/test-image.sh nextcloud:validate
+
+      - name: Test nginx-modsecurity WAF and gateway compatibility
+        if: matrix.service == 'nginx-modsecurity'
+        run: bash nginx-modsecurity/test-image.sh nginx-modsecurity:validate

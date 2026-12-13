@@ -78,6 +78,14 @@ jobs:
             "ghcr.io/renovatebot/renovate:${RENOVATE_IMAGE_TAG}" \
             /workspace/nextcloud/test-renovate.mjs
 
+      - name: Test nginx-modsecurity source pin updates
+        run: |
+          docker run --rm \
+            --volume "${{ github.workspace }}:/workspace:ro" \
+            --entrypoint /usr/local/renovate/node \
+            "ghcr.io/renovatebot/renovate:${RENOVATE_IMAGE_TAG}" \
+            /workspace/nginx-modsecurity/test-renovate.mjs
+
       - name: Run Renovate
         # v46 is the first line that runs on node24; v43 ran on node20, which
         # the runners now warn about as deprecated.
