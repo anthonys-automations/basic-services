@@ -1,5 +1,5 @@
-# Build validation of every service image, plus Nextcloud, nginx-modsecurity
-# and wazuh-exporter runtime tests.
+# Build validation of every service image, plus Nextcloud, nginx-modsecurity,
+# wazuh-exporter and local-storage-reconciler runtime tests.
 #
 # Added so Renovate branches get a real check result. The bot authenticates
 # with GITHUB_TOKEN, whose pushes and pull requests never start a workflow run,
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [exim, postfix, tinyproxy, transmission, sandbox-browser, devbox, nextcloud, nginx-modsecurity, wazuh-exporter]
+        service: [exim, postfix, tinyproxy, transmission, sandbox-browser, devbox, nextcloud, nginx-modsecurity, wazuh-exporter, local-storage-reconciler]
         platform: [linux/amd64, linux/arm64]
         # Matched on `platform` so each combination gains the right runner,
         # rather than adding standalone jobs.
@@ -66,7 +66,7 @@ jobs:
           file: ./${{ matrix.service }}/Dockerfile
           platforms: ${{ matrix.platform }}
           push: false
-          load: ${{ matrix.service == 'nextcloud' || matrix.service == 'nginx-modsecurity' || matrix.service == 'wazuh-exporter' }}
+          load: ${{ matrix.service == 'nextcloud' || matrix.service == 'nginx-modsecurity' || matrix.service == 'wazuh-exporter' || matrix.service == 'local-storage-reconciler' }}
           tags: ${{ matrix.service }}:validate
           # Mirrors the build arg used by the publishing workflow so a missing
           # or renamed ARG is caught here rather than at release time.
@@ -84,3 +84,7 @@ jobs:
       - name: Test wazuh-exporter container
         if: matrix.service == 'wazuh-exporter'
         run: bash wazuh-exporter/test-image.sh wazuh-exporter:validate
+
+      - name: Test local-storage-reconciler container
+        if: matrix.service == 'local-storage-reconciler'
+        run: bash local-storage-reconciler/test-image.sh local-storage-reconciler:validate

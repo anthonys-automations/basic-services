@@ -1,7 +1,7 @@
 # basic-services
 
 Service images (`exim`, `postfix`, `tinyproxy`, `transmission`, `sandbox-browser`, `devbox`, `nextcloud`,
-`wazuh-exporter`) published to
+`wazuh-exporter`, `local-storage-reconciler`) published to
 DockerHub under the `anthonysautomations` namespace.
 
 The source here changes very rarely. Almost every release is a rebuild that picks
@@ -124,7 +124,8 @@ the Kubernetes `command` override and script from the ConfigMap.
 `.github/workflows/build-image.yml` is a reusable workflow; the per-service
 workflows (`build-exim.yml`, `build-postfix.yml`, `build-tinyproxy.yml`,
 `build-transmission.yml`, `build-sandbox-browser.yml`, `build-devbox.yml`,
-`build-nextcloud.yml`, `build-wazuh-exporter.yml`)
+`build-nextcloud.yml`, `build-wazuh-exporter.yml`,
+`build-local-storage-reconciler.yml`)
 supply the inputs and triggers, and `ci.yml` invokes them on relevant path
 changes. Each also runs weekly and on manual dispatch.
 
@@ -148,8 +149,10 @@ architectures **without publishing**. It is manually dispatchable and is what th
 Renovate workflow triggers on dependency branches, so a base-image bump is built
 for every architecture before it merges without ever allocating a release
 version from an unmerged branch. It also smoke-tests Nextcloud installation and
-app persistence on both architectures, and runs the wazuh-exporter unit and
-container tests ([wazuh-exporter/README.md](wazuh-exporter/README.md)).
+app persistence on both architectures, runs the wazuh-exporter unit and
+container tests ([wazuh-exporter/README.md](wazuh-exporter/README.md)), and the
+local-storage-reconciler Go and container tests
+([local-storage-reconciler/README.md](local-storage-reconciler/README.md)).
 
 ## Out-of-band single-architecture builds
 
@@ -186,7 +189,8 @@ acceptable (e.g. local experimentation, never for an audited release).
 `.github/workflows/renovate.yml` runs a self-hosted Renovate weekly (Friday
 03:00 UTC) and on manual dispatch, keeping pinned base images, the Playwright npm
 package paired with sandbox-browser and devbox, the tools pinned in the devbox
-Dockerfile, Nextcloud app releases and checksums, and GitHub Actions versions current.
+Dockerfile, Nextcloud app releases and checksums, the local-storage-reconciler Go
+modules (followed by `go mod tidy`), and GitHub Actions versions current.
 
 It authenticates with the built-in `GITHUB_TOKEN`; no secret is needed. Three
 consequences follow from that:
@@ -205,7 +209,7 @@ consequences follow from that:
   never produced an extra PR. Alerts do not cover the pinned Alpine base images
   anyway.
 
-All Dockerfile updates are grouped into a single `renovate/*` branch (including
+All Dockerfile and Go module updates are grouped into a single `renovate/*` branch (including
 major bumps, via `separateMajorMinor: false`), so a run produces one PR, one
 `validate-build.yml` dispatch and one merge. `prHourlyLimit` is switched off for
 the same reason: its default of 2 counts every PR opened in the current clock

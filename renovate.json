@@ -76,9 +76,19 @@
       "description": "Everything actionable lands in one branch/PR, so a run produces a single validate-build.yml dispatch and a single merge rather than one per dependency. The manager is listed explicitly instead of grouping '*': github-actions must stay out of the group because GITHUB_TOKEN cannot push under .github/workflows, and a grouped branch containing such a change would fail for every other update in it too. Combined with the top-level 'separateMajorMinor: false', which stops Renovate splitting major updates into their own branch, this yields exactly one renovate/* branch per run.",
       "matchManagers": [
         "dockerfile",
-        "custom.regex"
+        "custom.regex",
+        "gomod"
       ],
       "groupName": "all dependencies"
+    },
+    {
+      "description": "local-storage-reconciler's Go modules. 'gomodTidy' keeps go.sum complete after a bump; the image builds with -mod=readonly, so an untidy go.mod fails validate-build.yml instead of merging. The golang builder image is tracked by the dockerfile manager in the same group, and the build sets GOTOOLCHAIN=local, so a module that needs a newer Go than that image fails validation until both move together.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "postUpdateOptions": [
+        "gomodTidy"
+      ]
     },
     {
       "description": "Bump the pinned Alpine base image in all Dockerfiles",

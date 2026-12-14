@@ -26,6 +26,7 @@ jobs:
       nextcloud: ${{ steps.changes.outputs.nextcloud }}
       nginx-modsecurity: ${{ steps.changes.outputs.nginx-modsecurity }}
       wazuh-exporter: ${{ steps.changes.outputs.wazuh-exporter }}
+      local-storage-reconciler: ${{ steps.changes.outputs.local-storage-reconciler }}
     
     steps:
       - name: Checkout repository
@@ -56,6 +57,8 @@ jobs:
               - 'nginx-modsecurity/**'
             wazuh-exporter:
               - 'wazuh-exporter/**'
+            local-storage-reconciler:
+              - 'local-storage-reconciler/**'
 
   build-exim:
     needs: detect-changes
@@ -111,9 +114,15 @@ jobs:
     uses: ./.github/workflows/build-wazuh-exporter.yml
     secrets: inherit
 
+  build-local-storage-reconciler:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.local-storage-reconciler == 'true'
+    uses: ./.github/workflows/build-local-storage-reconciler.yml
+    secrets: inherit
+
   summary:
     runs-on: ubuntu-latest
-    needs: [detect-changes, build-exim, build-postfix, build-tinyproxy, build-transmission, build-sandbox-browser, build-devbox, build-nextcloud, build-nginx-modsecurity, build-wazuh-exporter]
+    needs: [detect-changes, build-exim, build-postfix, build-tinyproxy, build-transmission, build-sandbox-browser, build-devbox, build-nextcloud, build-nginx-modsecurity, build-wazuh-exporter, build-local-storage-reconciler]
     if: always()
     
     steps:
@@ -130,6 +139,7 @@ jobs:
           echo "- **nextcloud:** ${{ needs.detect-changes.outputs.nextcloud }}" >> $GITHUB_STEP_SUMMARY
           echo "- **nginx-modsecurity:** ${{ needs.detect-changes.outputs.nginx-modsecurity }}" >> $GITHUB_STEP_SUMMARY
           echo "- **wazuh-exporter:** ${{ needs.detect-changes.outputs.wazuh-exporter }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **local-storage-reconciler:** ${{ needs.detect-changes.outputs.local-storage-reconciler }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Build Status" >> $GITHUB_STEP_SUMMARY
           echo "- **exim:** ${{ needs.build-exim.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
@@ -141,3 +151,4 @@ jobs:
           echo "- **nextcloud:** ${{ needs.build-nextcloud.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **nginx-modsecurity:** ${{ needs.build-nginx-modsecurity.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **wazuh-exporter:** ${{ needs.build-wazuh-exporter.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **local-storage-reconciler:** ${{ needs.build-local-storage-reconciler.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
