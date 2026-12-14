@@ -1,6 +1,7 @@
 # basic-services
 
-Service images (`exim`, `postfix`, `tinyproxy`, `transmission`, `sandbox-browser`, `devbox`, `nextcloud`) published to
+Service images (`exim`, `postfix`, `tinyproxy`, `transmission`, `sandbox-browser`, `devbox`, `nextcloud`,
+`wazuh-exporter`) published to
 DockerHub under the `anthonysautomations` namespace.
 
 The source here changes very rarely. Almost every release is a rebuild that picks
@@ -123,7 +124,7 @@ the Kubernetes `command` override and script from the ConfigMap.
 `.github/workflows/build-image.yml` is a reusable workflow; the per-service
 workflows (`build-exim.yml`, `build-postfix.yml`, `build-tinyproxy.yml`,
 `build-transmission.yml`, `build-sandbox-browser.yml`, `build-devbox.yml`,
-`build-nextcloud.yml`)
+`build-nextcloud.yml`, `build-wazuh-exporter.yml`)
 supply the inputs and triggers, and `ci.yml` invokes them on relevant path
 changes. Each also runs weekly and on manual dispatch.
 
@@ -147,7 +148,8 @@ architectures **without publishing**. It is manually dispatchable and is what th
 Renovate workflow triggers on dependency branches, so a base-image bump is built
 for every architecture before it merges without ever allocating a release
 version from an unmerged branch. It also smoke-tests Nextcloud installation and
-app persistence on both architectures.
+app persistence on both architectures, and runs the wazuh-exporter unit and
+container tests ([wazuh-exporter/README.md](wazuh-exporter/README.md)).
 
 ## Out-of-band single-architecture builds
 

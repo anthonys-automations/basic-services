@@ -1,5 +1,5 @@
-# Build validation of every service image, plus Nextcloud and nginx-modsecurity
-# runtime tests.
+# Build validation of every service image, plus Nextcloud, nginx-modsecurity
+# and wazuh-exporter runtime tests.
 #
 # Added so Renovate branches get a real check result. The bot authenticates
 # with GITHUB_TOKEN, whose pushes and pull requests never start a workflow run,
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [exim, postfix, tinyproxy, transmission, sandbox-browser, devbox, nextcloud, nginx-modsecurity]
+        service: [exim, postfix, tinyproxy, transmission, sandbox-browser, devbox, nextcloud, nginx-modsecurity, wazuh-exporter]
         platform: [linux/amd64, linux/arm64]
         # Matched on `platform` so each combination gains the right runner,
         # rather than adding standalone jobs.
@@ -55,6 +55,10 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
+      - name: Test wazuh-exporter (unit)
+        if: matrix.service == 'wazuh-exporter'
+        run: python3 -m unittest discover -s wazuh-exporter/tests -v
+
       - name: Build image (no push)
         uses: docker/build-push-action@v7
         with:
@@ -62,7 +66,7 @@ jobs:
           file: ./${{ matrix.service }}/Dockerfile
           platforms: ${{ matrix.platform }}
           push: false
-          load: ${{ matrix.service == 'nextcloud' || matrix.service == 'nginx-modsecurity' }}
+          load: ${{ matrix.service == 'nextcloud' || matrix.service == 'nginx-modsecurity' || matrix.service == 'wazuh-exporter' }}
           tags: ${{ matrix.service }}:validate
           # Mirrors the build arg used by the publishing workflow so a missing
           # or renamed ARG is caught here rather than at release time.
@@ -76,3 +80,7 @@ jobs:
       - name: Test nginx-modsecurity WAF and gateway compatibility
         if: matrix.service == 'nginx-modsecurity'
         run: bash nginx-modsecurity/test-image.sh nginx-modsecurity:validate
+
+      - name: Test wazuh-exporter container
+        if: matrix.service == 'wazuh-exporter'
+        run: bash wazuh-exporter/test-image.sh wazuh-exporter:validate

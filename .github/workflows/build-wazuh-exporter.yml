@@ -1,0 +1,66 @@
+# Pipeline to build and publish the wazuh-exporter image (linux/amd64 +
+# linux/arm64) to DockerHub: the Prometheus exporter for the Wazuh manager API
+# and indexer (wazuh-exporter/README.md).
+#
+# Nothing is published unless the unit tests and the container smoke test pass
+# natively on both architectures first. build-image.yml then reruns the unit
+# tests in the Dockerfile's verify stage on the exact image it pushes.
+name: Build and Publish wazuh-exporter
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    # Weekly unconditional rebuild (Alpine package fixes), like every image.
+    - cron: '0 0 * * 0'
+
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-latest
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s wazuh-exporter/tests -v
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build image (no push)
+        uses: docker/build-push-action@v7
+        with:
+          context: ./wazuh-exporter
+          file: ./wazuh-exporter/Dockerfile
+          platforms: ${{ matrix.platform }}
+          push: false
+          load: true
+          tags: wazuh-exporter:validate
+          build-args: |
+            GIT_COMMIT=${{ github.sha }}
+
+      - name: Container smoke test
+        run: bash wazuh-exporter/test-image.sh wazuh-exporter:validate
+
+  build-and-publish:
+    needs: test
+    uses: ./.github/workflows/build-image.yml
+    with:
+      service: wazuh-exporter
+    secrets: inherit

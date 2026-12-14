@@ -1,0 +1,979 @@
+{
+ "info": {
+  "path": "/var/ossec",
+  "version": "v4.14.1",
+  "type": "server",
+  "max_agents": "unlimited",
+  "openssl_support": "yes",
+  "tz_offset": "+0000",
+  "tz_name": "UTC"
+ },
+ "status": {
+  "wazuh-agentlessd": "stopped",
+  "wazuh-analysisd": "running",
+  "wazuh-authd": "running",
+  "wazuh-csyslogd": "stopped",
+  "wazuh-dbd": "stopped",
+  "wazuh-monitord": "running",
+  "wazuh-execd": "running",
+  "wazuh-integratord": "stopped",
+  "wazuh-logcollector": "running",
+  "wazuh-maild": "stopped",
+  "wazuh-remoted": "running",
+  "wazuh-reportd": "stopped",
+  "wazuh-syscheckd": "running",
+  "wazuh-clusterd": "stopped",
+  "wazuh-modulesd": "running",
+  "wazuh-db": "running",
+  "wazuh-apid": "running"
+ },
+ "validation": {
+  "name": "node01",
+  "status": "OK"
+ },
+ "logs_summary": [
+  {
+   "wazuh-modulesd:syscollector": {
+    "all": 3,
+    "info": 3,
+    "error": 0,
+    "critical": 0,
+    "warning": 0,
+    "debug": 0
+   }
+  },
+  {
+   "wazuh-remoted": {
+    "info": 12,
+    "all": 15,
+    "critical": 0,
+    "debug": 0,
+    "error": 1,
+    "warning": 2
+   }
+  },
+  {
+   "indexer-connector": {
+    "all": 24,
+    "info": 0,
+    "error": 0,
+    "critical": 0,
+    "warning": 24,
+    "debug": 0
+   }
+  }
+ ],
+ "daemons_stats": [
+  {
+   "uptime": "2026-12-14T08:00:00+00:00",
+   "timestamp": "2026-12-14T10:59:00+00:00",
+   "name": "wazuh-analysisd",
+   "metrics": {
+    "bytes": {
+     "received": 987654321
+    },
+    "eps": {
+     "available_credits": 0,
+     "events_dropped": 0,
+     "seconds_over_limit": 0
+    },
+    "events": {
+     "processed": 120345,
+     "received": 120400,
+     "received_breakdown": {
+      "decoded_breakdown": {
+       "agent": 3,
+       "agentless": 0,
+       "dbsync": 140,
+       "integrations_breakdown": {
+        "virustotal": 0
+       },
+       "modules_breakdown": {
+        "aws": 0,
+        "azure": 0,
+        "ciscat": 0,
+        "command": 2,
+        "docker": 0,
+        "gcp": 0,
+        "github": 0,
+        "logcollector_breakdown": {
+         "eventchannel": 0,
+         "eventlog": 0,
+         "macos": 0,
+         "others": 110000
+        },
+        "office365": 0,
+        "ms-graph": 0,
+        "oscap": 0,
+        "osquery": 0,
+        "rootcheck": 7,
+        "sca": 31,
+        "syscheck": 55,
+        "syscollector": 120,
+        "upgrade": 0
+       },
+       "monitor": 2,
+       "remote": 0,
+       "syslog": 0
+      },
+      "dropped_breakdown": {
+       "agent": 0,
+       "agentless": 0,
+       "dbsync": 0,
+       "monitor": 0,
+       "remote": 0,
+       "syslog": 0,
+       "integrations_breakdown": {
+        "virustotal": 0
+       },
+       "modules_breakdown": {
+        "logcollector_breakdown": {
+         "eventchannel": 0,
+         "eventlog": 0,
+         "macos": 0,
+         "others": 55
+        },
+        "syscheck": 0,
+        "syscollector": 0
+       }
+      }
+     },
+     "written_breakdown": {
+      "alerts": 942,
+      "archives": 0,
+      "firewall": 0,
+      "fts": 12,
+      "stats": 0
+     }
+    },
+    "queues": {
+     "alerts": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "archives": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "dbsync": {
+      "size": 16384,
+      "usage": 0.0625
+     },
+     "eventchannel": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "firewall": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "fts": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "hostinfo": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "others": {
+      "size": 16384,
+      "usage": 0.125
+     },
+     "processed": {
+      "size": 16384,
+      "usage": 0.5
+     },
+     "rootcheck": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "sca": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "stats": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "syscheck": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "syscollector": {
+      "size": 16384,
+      "usage": 0.0
+     },
+     "upgrade": {
+      "size": 16384,
+      "usage": 0.0
+     }
+    }
+   }
+  },
+  {
+   "uptime": "2026-12-14T08:00:01+00:00",
+   "timestamp": "2026-12-14T10:59:00+00:00",
+   "name": "wazuh-remoted",
+   "metrics": {
+    "bytes": {
+     "received": 123456789,
+     "sent": 2345678
+    },
+    "keys_reload_count": 3,
+    "control_messages_queue_usage": 1,
+    "control_messages_queue_breakdown": {
+     "inserted": 400,
+     "replaced": 2,
+     "processed": 399
+    },
+    "messages": {
+     "received_breakdown": {
+      "control": 300,
+      "control_breakdown": {
+       "keepalive": 280,
+       "request": 4,
+       "shutdown": 1,
+       "startup": 15
+      },
+      "dequeued_after": 0,
+      "discarded": 1,
+      "event": 120100,
+      "ping": 0,
+      "unknown": 2
+     },
+     "sent_breakdown": {
+      "ack": 295,
+      "ar": 0,
+      "discarded": 0,
+      "request": 4,
+      "sca": 6,
+      "shared": 12
+     }
+    },
+    "queues": {
+     "received": {
+      "size": 131072,
+      "usage": 17
+     }
+    },
+    "tcp_sessions": 4,
+    "tcp_sessions_unassociated": 0
+   }
+  },
+  {
+   "uptime": "2026-12-14T07:59:58+00:00",
+   "timestamp": "2026-12-14T10:59:00+00:00",
+   "name": "wazuh-db",
+   "metrics": {
+    "queries": {
+     "received": 1312,
+     "received_breakdown": {
+      "agent": 900,
+      "agent_breakdown": {
+       "db": {
+        "begin": 10,
+        "close": 4,
+        "commit": 10,
+        "remove": 0,
+        "sql": 2
+       },
+       "tables": {
+        "ciscat": {
+         "ciscat": 0
+        },
+        "rootcheck": {
+         "rootcheck": 7
+        },
+        "sca": {
+         "sca": 31
+        },
+        "sync": {
+         "dbsync": 140
+        },
+        "syscheck": {
+         "fim_file": 50,
+         "fim_registry": 0,
+         "fim_registry_key": 0,
+         "fim_registry_value": 0,
+         "syscheck": 5
+        },
+        "syscollector": {
+         "syscollector_hotfixes": 0,
+         "syscollector_hwinfo": 1,
+         "syscollector_packages": 90,
+         "syscollector_processes": 30,
+         "deprecated": {
+          "hardware": 0,
+          "hotfix": 1,
+          "package": 3
+         }
+        }
+       }
+      },
+      "global": 400,
+      "global_breakdown": {
+       "db": {
+        "backup": 1,
+        "sql": 3
+       },
+       "tables": {
+        "agent": {
+         "get-agent-info": 50,
+         "update-keepalive": 300,
+         "sync-agent-info-set\"": 20,
+         "update-connection-status": 9
+        },
+        "belongs": {
+         "get-group-agents": 4
+        },
+        "group": {
+         "select-groups": 2
+        },
+        "labels": {
+         "get-labels": 1
+        }
+       }
+      },
+      "mitre": 5,
+      "mitre_breakdown": {
+       "db": {
+        "sql": 5
+       }
+      },
+      "task": 6,
+      "task_breakdown": {
+       "db": {
+        "sql": 1
+       },
+       "tables": {
+        "tasks": {
+         "delete_old": 5,
+         "upgrade": 0
+        }
+       }
+      },
+      "wazuhdb": 1,
+      "wazuhdb_breakdown": {
+       "db": {
+        "remove": 1
+       }
+      }
+     }
+    },
+    "time": {
+     "execution": 4321,
+     "execution_breakdown": {
+      "agent": 2700,
+      "agent_breakdown": {
+       "db": {
+        "begin": 30,
+        "close": 12,
+        "commit": 30,
+        "remove": 0,
+        "sql": 6
+       },
+       "tables": {
+        "ciscat": {
+         "ciscat": 0
+        },
+        "rootcheck": {
+         "rootcheck": 21
+        },
+        "sca": {
+         "sca": 93
+        },
+        "sync": {
+         "dbsync": 420
+        },
+        "syscheck": {
+         "fim_file": 150,
+         "fim_registry": 0,
+         "fim_registry_key": 0,
+         "fim_registry_value": 0,
+         "syscheck": 15
+        },
+        "syscollector": {
+         "syscollector_hotfixes": 0,
+         "syscollector_hwinfo": 3,
+         "syscollector_packages": 270,
+         "syscollector_processes": 90,
+         "deprecated": {
+          "hardware": 0,
+          "hotfix": 3,
+          "package": 9
+         }
+        }
+       }
+      },
+      "global": 1200,
+      "global_breakdown": {
+       "db": {
+        "backup": 3,
+        "sql": 9
+       },
+       "tables": {
+        "agent": {
+         "get-agent-info": 150,
+         "update-keepalive": 900,
+         "sync-agent-info-set\"": 60,
+         "update-connection-status": 27
+        },
+        "belongs": {
+         "get-group-agents": 12
+        },
+        "group": {
+         "select-groups": 6
+        },
+        "labels": {
+         "get-labels": 3
+        }
+       }
+      },
+      "mitre": 15,
+      "mitre_breakdown": {
+       "db": {
+        "sql": 15
+       }
+      },
+      "task": 18,
+      "task_breakdown": {
+       "db": {
+        "sql": 3
+       },
+       "tables": {
+        "tasks": {
+         "delete_old": 15,
+         "upgrade": 0
+        }
+       }
+      },
+      "wazuhdb": 3,
+      "wazuhdb_breakdown": {
+       "db": {
+        "remove": 3
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "agents_summary": {
+  "connection": {
+   "active": 4,
+   "disconnected": 2,
+   "never_connected": 1,
+   "pending": 1,
+   "total": 8
+  },
+  "configuration": {
+   "synced": 2,
+   "not_synced": 6,
+   "total": 8
+  }
+ },
+ "outdated": [
+  {
+   "id": "003",
+   "name": "old-node",
+   "version": "Wazuh v4.12.0"
+  }
+ ],
+ "groups": [
+  {
+   "name": "default",
+   "count": 7,
+   "mergedSum": "a1",
+   "configSum": "b1"
+  },
+  {
+   "name": "k3s",
+   "count": 3,
+   "mergedSum": "a2",
+   "configSum": "b2"
+  },
+  {
+   "name": "windows",
+   "count": 1,
+   "mergedSum": "a3",
+   "configSum": "b3"
+  }
+ ],
+ "agents": [
+  {
+   "id": "000",
+   "name": "wazuh-manager",
+   "status": "active",
+   "version": "Wazuh v4.14.1",
+   "lastKeepAlive": "9999-12-31T23:59:59+00:00",
+   "dateAdd": "2026-11-01T10:00:00+00:00",
+   "os": {
+    "platform": "rocky",
+    "name": "Rocky Linux",
+    "version": "9.6"
+   },
+   "node_name": "node01",
+   "group_config_status": "synced"
+  },
+  {
+   "id": "001",
+   "name": "node-a",
+   "status": "active",
+   "version": "Wazuh v4.14.1",
+   "lastKeepAlive": "2026-12-14T10:58:51+00:00",
+   "dateAdd": "2026-11-02T12:00:00+00:00",
+   "os": {
+    "platform": "ubuntu",
+    "name": "Ubuntu",
+    "version": "24.04.3 LTS"
+   },
+   "group": [
+    "default",
+    "k3s"
+   ],
+   "group_config_status": "synced",
+   "node_name": "node01"
+  },
+  {
+   "id": "002",
+   "name": "win \"lab\"\\pc",
+   "status": "active",
+   "version": "Wazuh v4.14.1",
+   "lastKeepAlive": "2026-12-14T10:58:40Z",
+   "dateAdd": "2026-11-03T08:30:00.123Z",
+   "os": {
+    "platform": "windows",
+    "name": "Microsoft Windows Server 2022 Datacenter",
+    "version": "10.0.20348.2700"
+   },
+   "group": [
+    "default",
+    "windows"
+   ],
+   "group_config_status": "not synced",
+   "node_name": "node01"
+  },
+  {
+   "id": "003",
+   "name": "old-node",
+   "status": "disconnected",
+   "version": "Wazuh v4.12.0",
+   "lastKeepAlive": "2026-12-01T03:00:00+00:00",
+   "dateAdd": "2026-10-01T00:00:00+00:00",
+   "os": {
+    "platform": "debian",
+    "name": "Debian GNU/Linux",
+    "version": "12"
+   },
+   "group": [
+    "default",
+    "k3s"
+   ],
+   "group_config_status": "not synced",
+   "node_name": "node01"
+  },
+  {
+   "id": "004",
+   "name": "never-seen",
+   "status": "never_connected",
+   "dateAdd": "2026-12-10T00:00:00+00:00",
+   "group_config_status": "not synced",
+   "node_name": "unknown"
+  },
+  {
+   "id": "005",
+   "name": "pending-box",
+   "status": "pending",
+   "lastKeepAlive": "9999-12-31T23:59:59+00:00",
+   "os": {
+    "platform": "ubuntu",
+    "name": "Ubuntu",
+    "version": "22.04"
+   },
+   "group": [
+    "default"
+   ],
+   "group_config_status": "not synced",
+   "node_name": "node01"
+  },
+  {
+   "id": "006",
+   "name": "flaky-box",
+   "status": "active",
+   "version": "Wazuh v4.14.1",
+   "lastKeepAlive": "2026-12-14T10:58:55+00:00",
+   "dateAdd": "2026-11-20T00:00:00+00:00",
+   "os": {
+    "platform": "ubuntu",
+    "name": "Ubuntu",
+    "version": "24.04.3 LTS"
+   },
+   "group": [
+    "default",
+    "k3s"
+   ],
+   "group_config_status": "not synced",
+   "node_name": "node01"
+  },
+  {
+   "id": "007",
+   "name": "nœud-ü",
+   "status": "disconnected",
+   "version": "Wazuh v4.14.0",
+   "lastKeepAlive": "",
+   "dateAdd": "not-a-date",
+   "os": {
+    "platform": "darwin",
+    "name": "macOS",
+    "version": "15.2"
+   },
+   "group": [
+    "default"
+   ],
+   "group_config_status": "not synced",
+   "node_name": "node01"
+  }
+ ],
+ "agent_details": {
+  "001": {
+   "daemons_stats": [
+    {
+     "timestamp": "2026-12-14T10:59:00+00:00",
+     "name": "wazuh-remoted",
+     "agents": [
+      {
+       "id": 1,
+       "uptime": "2026-12-14T08:00:05+00:00",
+       "metrics": {
+        "messages": {
+         "received_breakdown": {
+          "control": 30,
+          "control_breakdown": {
+           "keepalive": 28,
+           "request": 1,
+           "shutdown": 0,
+           "startup": 1
+          },
+          "event": 4800
+         },
+         "sent_breakdown": {
+          "ack": 29,
+          "ar": 0,
+          "discarded": 0,
+          "request": 1,
+          "sca": 2,
+          "shared": 3
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "timestamp": "2026-12-14T10:59:00+00:00",
+     "name": "wazuh-analysisd",
+     "agents": [
+      {
+       "id": 1,
+       "uptime": "2026-12-14T08:00:05+00:00",
+       "metrics": {
+        "events": {
+         "processed": 4791,
+         "received_breakdown": {
+          "decoded_breakdown": {
+           "agent": 3,
+           "dbsync": 140,
+           "integrations_breakdown": {
+            "virustotal": 0
+           },
+           "modules_breakdown": {
+            "aws": 0,
+            "azure": 0,
+            "ciscat": 0,
+            "command": 2,
+            "docker": 0,
+            "gcp": 0,
+            "github": 0,
+            "logcollector_breakdown": {
+             "eventchannel": 0,
+             "eventlog": 0,
+             "macos": 0,
+             "others": 4101
+            },
+            "office365": 0,
+            "ms-graph": 0,
+            "oscap": 0,
+            "osquery": 0,
+            "rootcheck": 7,
+            "sca": 31,
+            "syscheck": 55,
+            "syscollector": 120,
+            "upgrade": 0,
+            "vulnerability": 4
+           },
+           "monitor": 2,
+           "remote": 0
+          }
+         },
+         "written_breakdown": {
+          "alerts": 311,
+          "archives": 0,
+          "firewall": 0
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "stats_agent": [
+    {
+     "status": "connected",
+     "last_keepalive": "2026-12-14T10:58:51Z",
+     "last_ack": "2026-12-14T10:58:58Z",
+     "msg_count": 5123,
+     "msg_sent": 5120,
+     "msg_buffer": 3,
+     "buffer_enabled": true
+    }
+   ],
+   "stats_logcollector": [
+    {
+     "global": {
+      "start": "2026-12-14T08:00:05Z",
+      "end": "2026-12-14T10:58:00Z",
+      "files": [
+       {
+        "location": "journald",
+        "events": 4100,
+        "bytes": 912345,
+        "targets": [
+         {
+          "name": "agent",
+          "drops": 0
+         }
+        ]
+       },
+       {
+        "location": "/var/log/nginx/access.log",
+        "events": 25,
+        "bytes": 4096,
+        "targets": [
+         {
+          "name": "agent",
+          "drops": 2
+         },
+         {
+          "name": "secondary",
+          "drops": 0
+         }
+        ]
+       }
+      ]
+     },
+     "interval": {
+      "start": "2026-12-14T10:57:00Z",
+      "end": "2026-12-14T10:58:00Z",
+      "files": []
+     }
+    }
+   ],
+   "sca": [
+    {
+     "policy_id": "cis_ubuntu24-04",
+     "name": "CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0",
+     "description": "x",
+     "references": "https://www.cisecurity.org/cis-benchmarks/",
+     "score": 62,
+     "pass": 120,
+     "fail": 70,
+     "invalid": 5,
+     "start_scan": "2026-12-14T08:59:00+00:00",
+     "end_scan": "2026-12-14T09:00:12+00:00"
+    }
+   ]
+  },
+  "002": {
+   "daemons_stats": [
+    {
+     "timestamp": "2026-12-14T10:59:00+00:00",
+     "name": "wazuh-remoted",
+     "agents": [
+      {
+       "id": 2,
+       "uptime": "2026-12-14T08:00:05+00:00",
+       "metrics": {
+        "messages": {
+         "received_breakdown": {
+          "control": 30,
+          "control_breakdown": {
+           "keepalive": 28,
+           "request": 1,
+           "shutdown": 0,
+           "startup": 1
+          },
+          "event": 4800
+         },
+         "sent_breakdown": {
+          "ack": 29,
+          "ar": 0,
+          "discarded": 0,
+          "request": 1,
+          "sca": 2,
+          "shared": 3
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "timestamp": "2026-12-14T10:59:00+00:00",
+     "name": "wazuh-analysisd",
+     "agents": [
+      {
+       "id": 2,
+       "uptime": "2026-12-14T08:00:05+00:00",
+       "metrics": {
+        "events": {
+         "processed": 4792,
+         "received_breakdown": {
+          "decoded_breakdown": {
+           "agent": 3,
+           "dbsync": 140,
+           "integrations_breakdown": {
+            "virustotal": 0
+           },
+           "modules_breakdown": {
+            "aws": 0,
+            "azure": 0,
+            "ciscat": 0,
+            "command": 2,
+            "docker": 0,
+            "gcp": 0,
+            "github": 0,
+            "logcollector_breakdown": {
+             "eventchannel": 0,
+             "eventlog": 0,
+             "macos": 0,
+             "others": 4102
+            },
+            "office365": 0,
+            "ms-graph": 0,
+            "oscap": 0,
+            "osquery": 0,
+            "rootcheck": 7,
+            "sca": 31,
+            "syscheck": 55,
+            "syscollector": 120,
+            "upgrade": 0,
+            "vulnerability": 4
+           },
+           "monitor": 2,
+           "remote": 0
+          }
+         },
+         "written_breakdown": {
+          "alerts": 312,
+          "archives": 0,
+          "firewall": 0
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "stats_agent": [
+    {
+     "status": "connected",
+     "last_keepalive": "2026-12-14T10:58:40Z",
+     "last_ack": "9999-12-31T23:59:59Z",
+     "msg_count": 800,
+     "msg_sent": 799,
+     "msg_buffer": 0,
+     "buffer_enabled": false
+    }
+   ],
+   "stats_logcollector": [
+    {
+     "global": {
+      "files": [
+       {
+        "location": "Microsoft-Windows-Sysmon/Operational",
+        "events": 700,
+        "bytes": 1500000,
+        "targets": [
+         {
+          "name": "agent",
+          "drops": 0
+         }
+        ]
+       },
+       {
+        "location": "C:\\ProgramData\\app\\log \"x\".txt",
+        "events": 3,
+        "bytes": 99,
+        "targets": [
+         {
+          "name": "agent",
+          "drops": 1
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "sca": [
+    {
+     "policy_id": "cis_win2022",
+     "name": "CIS Microsoft Windows Server 2022 Benchmark v3.0.0",
+     "score": 41,
+     "pass": 150,
+     "fail": 210,
+     "end_scan": ""
+    }
+   ]
+  },
+  "006": {
+   "daemons_stats": [],
+   "stats_agent": [
+    {
+     "msg_buffer": 0,
+     "buffer_enabled": true
+    }
+   ],
+   "stats_logcollector": {
+    "_status": 400,
+    "_body": {
+     "data": {
+      "affected_items": [],
+      "total_affected_items": 0,
+      "total_failed_items": 1,
+      "failed_items": [
+       {
+        "error": {
+         "code": 1121,
+         "message": "Error connecting with socket"
+        },
+        "id": [
+         "006"
+        ]
+       }
+      ]
+     },
+     "message": "No stats were returned",
+     "error": 1
+    }
+   },
+   "sca": {
+    "_status": 500,
+    "_body": {
+     "title": "Internal Server Error",
+     "detail": "boom"
+    }
+   }
+  }
+ }
+}

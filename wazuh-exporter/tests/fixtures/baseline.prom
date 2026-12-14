@@ -1,0 +1,530 @@
+# HELP wazuh_manager_info Wazuh manager build information.
+# TYPE wazuh_manager_info gauge
+wazuh_manager_info{version="v4.14.1",type="server"} 1
+# HELP wazuh_manager_daemon_up Whether a manager daemon is running.
+# TYPE wazuh_manager_daemon_up gauge
+wazuh_manager_daemon_up{daemon="wazuh-agentlessd"} 0
+wazuh_manager_daemon_up{daemon="wazuh-analysisd"} 1
+wazuh_manager_daemon_up{daemon="wazuh-apid"} 1
+wazuh_manager_daemon_up{daemon="wazuh-authd"} 1
+wazuh_manager_daemon_up{daemon="wazuh-clusterd"} 0
+wazuh_manager_daemon_up{daemon="wazuh-csyslogd"} 0
+wazuh_manager_daemon_up{daemon="wazuh-db"} 1
+wazuh_manager_daemon_up{daemon="wazuh-dbd"} 0
+wazuh_manager_daemon_up{daemon="wazuh-execd"} 1
+wazuh_manager_daemon_up{daemon="wazuh-integratord"} 0
+wazuh_manager_daemon_up{daemon="wazuh-logcollector"} 1
+wazuh_manager_daemon_up{daemon="wazuh-maild"} 0
+wazuh_manager_daemon_up{daemon="wazuh-modulesd"} 1
+wazuh_manager_daemon_up{daemon="wazuh-monitord"} 1
+wazuh_manager_daemon_up{daemon="wazuh-remoted"} 1
+wazuh_manager_daemon_up{daemon="wazuh-reportd"} 0
+wazuh_manager_daemon_up{daemon="wazuh-syscheckd"} 1
+# HELP wazuh_manager_configuration_valid Whether ossec.conf passes manager validation.
+# TYPE wazuh_manager_configuration_valid gauge
+wazuh_manager_configuration_valid 1
+# HELP wazuh_manager_log_messages Messages in the current ossec.log by tag and level (resets on daily rotation).
+# TYPE wazuh_manager_log_messages gauge
+wazuh_manager_log_messages{tag="wazuh-modulesd:syscollector",level="critical"} 0
+wazuh_manager_log_messages{tag="wazuh-modulesd:syscollector",level="debug"} 0
+wazuh_manager_log_messages{tag="wazuh-modulesd:syscollector",level="error"} 0
+wazuh_manager_log_messages{tag="wazuh-modulesd:syscollector",level="info"} 3
+wazuh_manager_log_messages{tag="wazuh-modulesd:syscollector",level="warning"} 0
+# HELP wazuh_daemon_start_time_seconds Daemon start time.
+# TYPE wazuh_daemon_start_time_seconds gauge
+wazuh_daemon_start_time_seconds{daemon="wazuh-analysisd"} 1797235200.0
+wazuh_daemon_start_time_seconds{daemon="wazuh-remoted"} 1797235201.0
+wazuh_daemon_start_time_seconds{daemon="wazuh-db"} 1797235198.0
+# HELP wazuh_analysisd_received_bytes_total Bytes received by analysisd.
+# TYPE wazuh_analysisd_received_bytes_total counter
+wazuh_analysisd_received_bytes_total 987654321
+# HELP wazuh_analysisd_events_received_total Events received by analysisd.
+# TYPE wazuh_analysisd_events_received_total counter
+wazuh_analysisd_events_received_total 120400
+# HELP wazuh_analysisd_events_processed_total Events run through the ruleset.
+# TYPE wazuh_analysisd_events_processed_total counter
+wazuh_analysisd_events_processed_total 120345
+# HELP wazuh_analysisd_events_decoded_total Events decoded by origin.
+# TYPE wazuh_analysisd_events_decoded_total counter
+wazuh_analysisd_events_decoded_total{kind="source",name="agent"} 3
+wazuh_analysisd_events_decoded_total{kind="source",name="agentless"} 0
+wazuh_analysisd_events_decoded_total{kind="source",name="dbsync"} 140
+wazuh_analysisd_events_decoded_total{kind="integration",name="virustotal"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="aws"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="azure"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="ciscat"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="command"} 2
+wazuh_analysisd_events_decoded_total{kind="module",name="docker"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="gcp"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="github"} 0
+wazuh_analysisd_events_decoded_total{kind="logcollector",name="eventchannel"} 0
+wazuh_analysisd_events_decoded_total{kind="logcollector",name="eventlog"} 0
+wazuh_analysisd_events_decoded_total{kind="logcollector",name="macos"} 0
+wazuh_analysisd_events_decoded_total{kind="logcollector",name="others"} 110000
+wazuh_analysisd_events_decoded_total{kind="module",name="office365"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="ms-graph"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="oscap"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="osquery"} 0
+wazuh_analysisd_events_decoded_total{kind="module",name="rootcheck"} 7
+wazuh_analysisd_events_decoded_total{kind="module",name="sca"} 31
+wazuh_analysisd_events_decoded_total{kind="module",name="syscheck"} 55
+wazuh_analysisd_events_decoded_total{kind="module",name="syscollector"} 120
+wazuh_analysisd_events_decoded_total{kind="module",name="upgrade"} 0
+wazuh_analysisd_events_decoded_total{kind="source",name="monitor"} 2
+wazuh_analysisd_events_decoded_total{kind="source",name="remote"} 0
+wazuh_analysisd_events_decoded_total{kind="source",name="syslog"} 0
+# HELP wazuh_analysisd_events_dropped_total Events dropped (queue full) by origin.
+# TYPE wazuh_analysisd_events_dropped_total counter
+wazuh_analysisd_events_dropped_total{kind="source",name="agent"} 0
+wazuh_analysisd_events_dropped_total{kind="source",name="agentless"} 0
+wazuh_analysisd_events_dropped_total{kind="source",name="dbsync"} 0
+wazuh_analysisd_events_dropped_total{kind="source",name="monitor"} 0
+wazuh_analysisd_events_dropped_total{kind="source",name="remote"} 0
+wazuh_analysisd_events_dropped_total{kind="source",name="syslog"} 0
+wazuh_analysisd_events_dropped_total{kind="integration",name="virustotal"} 0
+wazuh_analysisd_events_dropped_total{kind="logcollector",name="eventchannel"} 0
+wazuh_analysisd_events_dropped_total{kind="logcollector",name="eventlog"} 0
+wazuh_analysisd_events_dropped_total{kind="logcollector",name="macos"} 0
+wazuh_analysisd_events_dropped_total{kind="logcollector",name="others"} 55
+wazuh_analysisd_events_dropped_total{kind="module",name="syscheck"} 0
+wazuh_analysisd_events_dropped_total{kind="module",name="syscollector"} 0
+# HELP wazuh_analysisd_events_written_total Events written by output.
+# TYPE wazuh_analysisd_events_written_total counter
+wazuh_analysisd_events_written_total{output="alerts"} 942
+wazuh_analysisd_events_written_total{output="archives"} 0
+wazuh_analysisd_events_written_total{output="firewall"} 0
+wazuh_analysisd_events_written_total{output="fts"} 12
+wazuh_analysisd_events_written_total{output="stats"} 0
+# HELP wazuh_analysisd_queue_usage_ratio Analysisd queue fill (0-1).
+# TYPE wazuh_analysisd_queue_usage_ratio gauge
+wazuh_analysisd_queue_usage_ratio{queue="alerts"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="archives"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="dbsync"} 0.0625
+wazuh_analysisd_queue_usage_ratio{queue="eventchannel"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="firewall"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="fts"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="hostinfo"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="others"} 0.125
+wazuh_analysisd_queue_usage_ratio{queue="processed"} 0.5
+wazuh_analysisd_queue_usage_ratio{queue="rootcheck"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="sca"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="stats"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="syscheck"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="syscollector"} 0.0
+wazuh_analysisd_queue_usage_ratio{queue="upgrade"} 0.0
+# HELP wazuh_analysisd_queue_size Analysisd queue capacity.
+# TYPE wazuh_analysisd_queue_size gauge
+wazuh_analysisd_queue_size{queue="alerts"} 16384
+wazuh_analysisd_queue_size{queue="archives"} 16384
+wazuh_analysisd_queue_size{queue="dbsync"} 16384
+wazuh_analysisd_queue_size{queue="eventchannel"} 16384
+wazuh_analysisd_queue_size{queue="firewall"} 16384
+wazuh_analysisd_queue_size{queue="fts"} 16384
+wazuh_analysisd_queue_size{queue="hostinfo"} 16384
+wazuh_analysisd_queue_size{queue="others"} 16384
+wazuh_analysisd_queue_size{queue="processed"} 16384
+wazuh_analysisd_queue_size{queue="rootcheck"} 16384
+wazuh_analysisd_queue_size{queue="sca"} 16384
+wazuh_analysisd_queue_size{queue="stats"} 16384
+wazuh_analysisd_queue_size{queue="syscheck"} 16384
+wazuh_analysisd_queue_size{queue="syscollector"} 16384
+wazuh_analysisd_queue_size{queue="upgrade"} 16384
+# HELP wazuh_remoted_received_bytes_total Bytes received from agents.
+# TYPE wazuh_remoted_received_bytes_total counter
+wazuh_remoted_received_bytes_total 123456789
+# HELP wazuh_remoted_sent_bytes_total Bytes sent to agents.
+# TYPE wazuh_remoted_sent_bytes_total counter
+wazuh_remoted_sent_bytes_total 2345678
+# HELP wazuh_remoted_keys_reloads_total client.keys reloads.
+# TYPE wazuh_remoted_keys_reloads_total counter
+wazuh_remoted_keys_reloads_total 3
+# HELP wazuh_remoted_tcp_sessions Open agent TCP sessions.
+# TYPE wazuh_remoted_tcp_sessions gauge
+wazuh_remoted_tcp_sessions 4
+# HELP wazuh_remoted_tcp_sessions_unassociated TCP sessions not yet tied to an agent.
+# TYPE wazuh_remoted_tcp_sessions_unassociated gauge
+wazuh_remoted_tcp_sessions_unassociated 0
+# HELP wazuh_remoted_queue_messages Messages waiting in the remoted receive queue.
+# TYPE wazuh_remoted_queue_messages gauge
+wazuh_remoted_queue_messages 17
+# HELP wazuh_remoted_queue_size Remoted receive queue capacity.
+# TYPE wazuh_remoted_queue_size gauge
+wazuh_remoted_queue_size 131072
+# HELP wazuh_remoted_control_queue_messages Messages waiting in the control message queue.
+# TYPE wazuh_remoted_control_queue_messages gauge
+wazuh_remoted_control_queue_messages 1
+# HELP wazuh_remoted_control_queue_operations_total Control message queue operations.
+# TYPE wazuh_remoted_control_queue_operations_total counter
+wazuh_remoted_control_queue_operations_total{operation="inserted"} 400
+wazuh_remoted_control_queue_operations_total{operation="processed"} 399
+wazuh_remoted_control_queue_operations_total{operation="replaced"} 2
+# HELP wazuh_remoted_messages_received_total Messages received from agents by type.
+# TYPE wazuh_remoted_messages_received_total counter
+wazuh_remoted_messages_received_total{type="control"} 300
+wazuh_remoted_messages_received_total{type="dequeued_after"} 0
+wazuh_remoted_messages_received_total{type="discarded"} 1
+wazuh_remoted_messages_received_total{type="event"} 120100
+wazuh_remoted_messages_received_total{type="ping"} 0
+wazuh_remoted_messages_received_total{type="unknown"} 2
+# HELP wazuh_remoted_control_messages_received_total Control messages received by type.
+# TYPE wazuh_remoted_control_messages_received_total counter
+wazuh_remoted_control_messages_received_total{type="keepalive"} 280
+wazuh_remoted_control_messages_received_total{type="request"} 4
+wazuh_remoted_control_messages_received_total{type="shutdown"} 1
+wazuh_remoted_control_messages_received_total{type="startup"} 15
+# HELP wazuh_remoted_messages_sent_total Messages sent to agents by type.
+# TYPE wazuh_remoted_messages_sent_total counter
+wazuh_remoted_messages_sent_total{type="ack"} 295
+wazuh_remoted_messages_sent_total{type="ar"} 0
+wazuh_remoted_messages_sent_total{type="discarded"} 0
+wazuh_remoted_messages_sent_total{type="request"} 4
+wazuh_remoted_messages_sent_total{type="sca"} 6
+wazuh_remoted_messages_sent_total{type="shared"} 12
+# HELP wazuh_db_queries_total Queries received by wazuh-db.
+# TYPE wazuh_db_queries_total counter
+wazuh_db_queries_total 1312
+# HELP wazuh_db_query_time_seconds_total Time spent executing wazuh-db queries.
+# TYPE wazuh_db_query_time_seconds_total counter
+wazuh_db_query_time_seconds_total 4.321
+# HELP wazuh_db_operation_queries_total Queries by database, table and operation.
+# TYPE wazuh_db_operation_queries_total counter
+wazuh_db_operation_queries_total{db="agent",table="",operation="begin"} 10
+wazuh_db_operation_queries_total{db="agent",table="",operation="close"} 4
+wazuh_db_operation_queries_total{db="agent",table="",operation="commit"} 10
+wazuh_db_operation_queries_total{db="agent",table="",operation="remove"} 0
+wazuh_db_operation_queries_total{db="agent",table="",operation="sql"} 2
+wazuh_db_operation_queries_total{db="agent",table="ciscat",operation="ciscat"} 0
+wazuh_db_operation_queries_total{db="agent",table="rootcheck",operation="rootcheck"} 7
+wazuh_db_operation_queries_total{db="agent",table="sca",operation="sca"} 31
+wazuh_db_operation_queries_total{db="agent",table="sync",operation="dbsync"} 140
+wazuh_db_operation_queries_total{db="agent",table="syscheck",operation="fim_file"} 50
+wazuh_db_operation_queries_total{db="agent",table="syscheck",operation="fim_registry"} 0
+wazuh_db_operation_queries_total{db="agent",table="syscheck",operation="fim_registry_key"} 0
+wazuh_db_operation_queries_total{db="agent",table="syscheck",operation="fim_registry_value"} 0
+wazuh_db_operation_queries_total{db="agent",table="syscheck",operation="syscheck"} 5
+wazuh_db_operation_queries_total{db="agent",table="syscollector",operation="syscollector_hotfixes"} 0
+wazuh_db_operation_queries_total{db="agent",table="syscollector",operation="syscollector_hwinfo"} 1
+wazuh_db_operation_queries_total{db="agent",table="syscollector",operation="syscollector_packages"} 90
+wazuh_db_operation_queries_total{db="agent",table="syscollector",operation="syscollector_processes"} 30
+wazuh_db_operation_queries_total{db="agent",table="syscollector_deprecated",operation="hardware"} 0
+wazuh_db_operation_queries_total{db="agent",table="syscollector_deprecated",operation="hotfix"} 1
+wazuh_db_operation_queries_total{db="agent",table="syscollector_deprecated",operation="package"} 3
+wazuh_db_operation_queries_total{db="global",table="",operation="backup"} 1
+wazuh_db_operation_queries_total{db="global",table="",operation="sql"} 3
+wazuh_db_operation_queries_total{db="global",table="agent",operation="get-agent-info"} 50
+wazuh_db_operation_queries_total{db="global",table="agent",operation="update-keepalive"} 300
+wazuh_db_operation_queries_total{db="global",table="agent",operation="sync-agent-info-set\""} 20
+wazuh_db_operation_queries_total{db="global",table="agent",operation="update-connection-status"} 9
+wazuh_db_operation_queries_total{db="global",table="belongs",operation="get-group-agents"} 4
+wazuh_db_operation_queries_total{db="global",table="group",operation="select-groups"} 2
+wazuh_db_operation_queries_total{db="global",table="labels",operation="get-labels"} 1
+wazuh_db_operation_queries_total{db="mitre",table="",operation="sql"} 5
+wazuh_db_operation_queries_total{db="task",table="",operation="sql"} 1
+wazuh_db_operation_queries_total{db="task",table="tasks",operation="delete_old"} 5
+wazuh_db_operation_queries_total{db="task",table="tasks",operation="upgrade"} 0
+wazuh_db_operation_queries_total{db="wazuhdb",table="",operation="remove"} 1
+# HELP wazuh_db_operation_time_seconds_total Query time by database, table and operation.
+# TYPE wazuh_db_operation_time_seconds_total counter
+wazuh_db_operation_time_seconds_total{db="agent",table="",operation="begin"} 0.03
+wazuh_db_operation_time_seconds_total{db="agent",table="",operation="close"} 0.012
+wazuh_db_operation_time_seconds_total{db="agent",table="",operation="commit"} 0.03
+wazuh_db_operation_time_seconds_total{db="agent",table="",operation="remove"} 0.0
+wazuh_db_operation_time_seconds_total{db="agent",table="",operation="sql"} 0.006
+wazuh_db_operation_time_seconds_total{db="agent",table="ciscat",operation="ciscat"} 0.0
+wazuh_db_operation_time_seconds_total{db="agent",table="rootcheck",operation="rootcheck"} 0.021
+wazuh_db_operation_time_seconds_total{db="agent",table="sca",operation="sca"} 0.093
+wazuh_db_operation_time_seconds_total{db="agent",table="sync",operation="dbsync"} 0.42
+wazuh_db_operation_time_seconds_total{db="agent",table="syscheck",operation="fim_file"} 0.15
+wazuh_db_operation_time_seconds_total{db="agent",table="syscheck",operation="fim_registry"} 0.0
+wazuh_db_operation_time_seconds_total{db="agent",table="syscheck",operation="fim_registry_key"} 0.0
+wazuh_db_operation_time_seconds_total{db="agent",table="syscheck",operation="fim_registry_value"} 0.0
+wazuh_db_operation_time_seconds_total{db="agent",table="syscheck",operation="syscheck"} 0.015
+wazuh_db_operation_time_seconds_total{db="agent",table="syscollector",operation="syscollector_hotfixes"} 0.0
+wazuh_db_operation_time_seconds_total{db="agent",table="syscollector",operation="syscollector_hwinfo"} 0.003
+wazuh_db_operation_time_seconds_total{db="agent",table="syscollector",operation="syscollector_packages"} 0.27
+wazuh_db_operation_time_seconds_total{db="agent",table="syscollector",operation="syscollector_processes"} 0.09
+wazuh_db_operation_time_seconds_total{db="agent",table="syscollector_deprecated",operation="hardware"} 0.0
+wazuh_db_operation_time_seconds_total{db="agent",table="syscollector_deprecated",operation="hotfix"} 0.003
+wazuh_db_operation_time_seconds_total{db="agent",table="syscollector_deprecated",operation="package"} 0.009
+wazuh_db_operation_time_seconds_total{db="global",table="",operation="backup"} 0.003
+wazuh_db_operation_time_seconds_total{db="global",table="",operation="sql"} 0.009
+wazuh_db_operation_time_seconds_total{db="global",table="agent",operation="get-agent-info"} 0.15
+wazuh_db_operation_time_seconds_total{db="global",table="agent",operation="update-keepalive"} 0.9
+wazuh_db_operation_time_seconds_total{db="global",table="agent",operation="sync-agent-info-set\""} 0.06
+wazuh_db_operation_time_seconds_total{db="global",table="agent",operation="update-connection-status"} 0.027
+wazuh_db_operation_time_seconds_total{db="global",table="belongs",operation="get-group-agents"} 0.012
+wazuh_db_operation_time_seconds_total{db="global",table="group",operation="select-groups"} 0.006
+wazuh_db_operation_time_seconds_total{db="global",table="labels",operation="get-labels"} 0.003
+wazuh_db_operation_time_seconds_total{db="mitre",table="",operation="sql"} 0.015
+wazuh_db_operation_time_seconds_total{db="task",table="",operation="sql"} 0.003
+wazuh_db_operation_time_seconds_total{db="task",table="tasks",operation="delete_old"} 0.015
+wazuh_db_operation_time_seconds_total{db="task",table="tasks",operation="upgrade"} 0.0
+wazuh_db_operation_time_seconds_total{db="wazuhdb",table="",operation="remove"} 0.003
+# HELP wazuh_agents Agents by connection status.
+# TYPE wazuh_agents gauge
+wazuh_agents{status="active"} 4
+wazuh_agents{status="disconnected"} 2
+wazuh_agents{status="never_connected"} 1
+wazuh_agents{status="pending"} 1
+# HELP wazuh_agents_configuration Agents by group configuration sync status.
+# TYPE wazuh_agents_configuration gauge
+wazuh_agents_configuration{status="not_synced"} 6
+wazuh_agents_configuration{status="synced"} 2
+# HELP wazuh_agents_outdated Agents running an older version than the manager.
+# TYPE wazuh_agents_outdated gauge
+wazuh_agents_outdated 1
+# HELP wazuh_group_agents Agents per group.
+# TYPE wazuh_group_agents gauge
+wazuh_group_agents{group="default"} 7
+wazuh_group_agents{group="k3s"} 3
+wazuh_group_agents{group="windows"} 1
+# HELP wazuh_agent_info Agent metadata.
+# TYPE wazuh_agent_info gauge
+wazuh_agent_info{agent_id="001",agent_name="node-a",status="active",version="v4.14.1",os_platform="ubuntu",os_name="Ubuntu",os_version="24.04.3 LTS",groups="default,k3s",node_name="node01"} 1
+wazuh_agent_info{agent_id="002",agent_name="win \"lab\"\\pc",status="active",version="v4.14.1",os_platform="windows",os_name="Microsoft Windows Server 2022 Datacenter",os_version="10.0.20348.2700",groups="default,windows",node_name="node01"} 1
+wazuh_agent_info{agent_id="003",agent_name="old-node",status="disconnected",version="v4.12.0",os_platform="debian",os_name="Debian GNU/Linux",os_version="12",groups="default,k3s",node_name="node01"} 1
+wazuh_agent_info{agent_id="004",agent_name="never-seen",status="never_connected",version="",os_platform="",os_name="",os_version="",groups="",node_name="unknown"} 1
+wazuh_agent_info{agent_id="005",agent_name="pending-box",status="pending",version="",os_platform="ubuntu",os_name="Ubuntu",os_version="22.04",groups="default",node_name="node01"} 1
+wazuh_agent_info{agent_id="006",agent_name="flaky-box",status="active",version="v4.14.1",os_platform="ubuntu",os_name="Ubuntu",os_version="24.04.3 LTS",groups="default,k3s",node_name="node01"} 1
+wazuh_agent_info{agent_id="007",agent_name="nœud-ü",status="disconnected",version="v4.14.0",os_platform="darwin",os_name="macOS",os_version="15.2",groups="default",node_name="node01"} 1
+# HELP wazuh_agent_up Whether the agent is connected (status active).
+# TYPE wazuh_agent_up gauge
+wazuh_agent_up{agent_id="001",agent_name="node-a"} 1
+wazuh_agent_up{agent_id="002",agent_name="win \"lab\"\\pc"} 1
+wazuh_agent_up{agent_id="003",agent_name="old-node"} 0
+wazuh_agent_up{agent_id="004",agent_name="never-seen"} 0
+wazuh_agent_up{agent_id="005",agent_name="pending-box"} 0
+wazuh_agent_up{agent_id="006",agent_name="flaky-box"} 1
+wazuh_agent_up{agent_id="007",agent_name="nœud-ü"} 0
+# HELP wazuh_agent_config_synced Whether the agent runs its group's current configuration.
+# TYPE wazuh_agent_config_synced gauge
+wazuh_agent_config_synced{agent_id="001",agent_name="node-a"} 1
+wazuh_agent_config_synced{agent_id="002",agent_name="win \"lab\"\\pc"} 0
+wazuh_agent_config_synced{agent_id="003",agent_name="old-node"} 0
+wazuh_agent_config_synced{agent_id="004",agent_name="never-seen"} 0
+wazuh_agent_config_synced{agent_id="005",agent_name="pending-box"} 0
+wazuh_agent_config_synced{agent_id="006",agent_name="flaky-box"} 0
+wazuh_agent_config_synced{agent_id="007",agent_name="nœud-ü"} 0
+# HELP wazuh_agent_last_keepalive_timestamp_seconds Last keepalive received from the agent.
+# TYPE wazuh_agent_last_keepalive_timestamp_seconds gauge
+wazuh_agent_last_keepalive_timestamp_seconds{agent_id="001",agent_name="node-a"} 1797245931.0
+wazuh_agent_last_keepalive_timestamp_seconds{agent_id="002",agent_name="win \"lab\"\\pc"} 1797245920.0
+wazuh_agent_last_keepalive_timestamp_seconds{agent_id="003",agent_name="old-node"} 1796094000.0
+wazuh_agent_last_keepalive_timestamp_seconds{agent_id="006",agent_name="flaky-box"} 1797245935.0
+# HELP wazuh_agent_registered_timestamp_seconds When the agent was enrolled.
+# TYPE wazuh_agent_registered_timestamp_seconds gauge
+wazuh_agent_registered_timestamp_seconds{agent_id="001",agent_name="node-a"} 1793620800.0
+wazuh_agent_registered_timestamp_seconds{agent_id="002",agent_name="win \"lab\"\\pc"} 1793694600.123
+wazuh_agent_registered_timestamp_seconds{agent_id="003",agent_name="old-node"} 1790812800.0
+wazuh_agent_registered_timestamp_seconds{agent_id="004",agent_name="never-seen"} 1796860800.0
+wazuh_agent_registered_timestamp_seconds{agent_id="006",agent_name="flaky-box"} 1795132800.0
+# HELP wazuh_agent_remoted_messages_received_total Messages received from agents by type.
+# TYPE wazuh_agent_remoted_messages_received_total counter
+wazuh_agent_remoted_messages_received_total{agent_id="001",agent_name="node-a",type="control"} 30
+wazuh_agent_remoted_messages_received_total{agent_id="001",agent_name="node-a",type="event"} 4800
+wazuh_agent_remoted_messages_received_total{agent_id="002",agent_name="win \"lab\"\\pc",type="control"} 30
+wazuh_agent_remoted_messages_received_total{agent_id="002",agent_name="win \"lab\"\\pc",type="event"} 4800
+# HELP wazuh_agent_remoted_control_messages_received_total Control messages received by type.
+# TYPE wazuh_agent_remoted_control_messages_received_total counter
+wazuh_agent_remoted_control_messages_received_total{agent_id="001",agent_name="node-a",type="keepalive"} 28
+wazuh_agent_remoted_control_messages_received_total{agent_id="001",agent_name="node-a",type="request"} 1
+wazuh_agent_remoted_control_messages_received_total{agent_id="001",agent_name="node-a",type="shutdown"} 0
+wazuh_agent_remoted_control_messages_received_total{agent_id="001",agent_name="node-a",type="startup"} 1
+wazuh_agent_remoted_control_messages_received_total{agent_id="002",agent_name="win \"lab\"\\pc",type="keepalive"} 28
+wazuh_agent_remoted_control_messages_received_total{agent_id="002",agent_name="win \"lab\"\\pc",type="request"} 1
+wazuh_agent_remoted_control_messages_received_total{agent_id="002",agent_name="win \"lab\"\\pc",type="shutdown"} 0
+wazuh_agent_remoted_control_messages_received_total{agent_id="002",agent_name="win \"lab\"\\pc",type="startup"} 1
+# HELP wazuh_agent_remoted_messages_sent_total Messages sent to agents by type.
+# TYPE wazuh_agent_remoted_messages_sent_total counter
+wazuh_agent_remoted_messages_sent_total{agent_id="001",agent_name="node-a",type="ack"} 29
+wazuh_agent_remoted_messages_sent_total{agent_id="001",agent_name="node-a",type="ar"} 0
+wazuh_agent_remoted_messages_sent_total{agent_id="001",agent_name="node-a",type="discarded"} 0
+wazuh_agent_remoted_messages_sent_total{agent_id="001",agent_name="node-a",type="request"} 1
+wazuh_agent_remoted_messages_sent_total{agent_id="001",agent_name="node-a",type="sca"} 2
+wazuh_agent_remoted_messages_sent_total{agent_id="001",agent_name="node-a",type="shared"} 3
+wazuh_agent_remoted_messages_sent_total{agent_id="002",agent_name="win \"lab\"\\pc",type="ack"} 29
+wazuh_agent_remoted_messages_sent_total{agent_id="002",agent_name="win \"lab\"\\pc",type="ar"} 0
+wazuh_agent_remoted_messages_sent_total{agent_id="002",agent_name="win \"lab\"\\pc",type="discarded"} 0
+wazuh_agent_remoted_messages_sent_total{agent_id="002",agent_name="win \"lab\"\\pc",type="request"} 1
+wazuh_agent_remoted_messages_sent_total{agent_id="002",agent_name="win \"lab\"\\pc",type="sca"} 2
+wazuh_agent_remoted_messages_sent_total{agent_id="002",agent_name="win \"lab\"\\pc",type="shared"} 3
+# HELP wazuh_agent_events_processed_total Events from the agent run through the ruleset.
+# TYPE wazuh_agent_events_processed_total counter
+wazuh_agent_events_processed_total{agent_id="001",agent_name="node-a"} 4791
+wazuh_agent_events_processed_total{agent_id="002",agent_name="win \"lab\"\\pc"} 4792
+# HELP wazuh_agent_events_decoded_total Events from the agent decoded by origin.
+# TYPE wazuh_agent_events_decoded_total counter
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="source",name="agent"} 3
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="source",name="dbsync"} 140
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="integration",name="virustotal"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="aws"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="azure"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="ciscat"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="command"} 2
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="docker"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="gcp"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="github"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="logcollector",name="eventchannel"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="logcollector",name="eventlog"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="logcollector",name="macos"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="logcollector",name="others"} 4101
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="office365"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="ms-graph"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="oscap"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="osquery"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="rootcheck"} 7
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="sca"} 31
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="syscheck"} 55
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="syscollector"} 120
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="upgrade"} 0
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="module",name="vulnerability"} 4
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="source",name="monitor"} 2
+wazuh_agent_events_decoded_total{agent_id="001",agent_name="node-a",kind="source",name="remote"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="source",name="agent"} 3
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="source",name="dbsync"} 140
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="integration",name="virustotal"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="aws"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="azure"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="ciscat"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="command"} 2
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="docker"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="gcp"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="github"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="logcollector",name="eventchannel"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="logcollector",name="eventlog"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="logcollector",name="macos"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="logcollector",name="others"} 4102
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="office365"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="ms-graph"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="oscap"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="osquery"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="rootcheck"} 7
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="sca"} 31
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="syscheck"} 55
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="syscollector"} 120
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="upgrade"} 0
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="module",name="vulnerability"} 4
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="source",name="monitor"} 2
+wazuh_agent_events_decoded_total{agent_id="002",agent_name="win \"lab\"\\pc",kind="source",name="remote"} 0
+# HELP wazuh_agent_events_written_total Agent events written by output.
+# TYPE wazuh_agent_events_written_total counter
+wazuh_agent_events_written_total{agent_id="001",agent_name="node-a",output="alerts"} 311
+wazuh_agent_events_written_total{agent_id="001",agent_name="node-a",output="archives"} 0
+wazuh_agent_events_written_total{agent_id="001",agent_name="node-a",output="firewall"} 0
+wazuh_agent_events_written_total{agent_id="002",agent_name="win \"lab\"\\pc",output="alerts"} 312
+wazuh_agent_events_written_total{agent_id="002",agent_name="win \"lab\"\\pc",output="archives"} 0
+wazuh_agent_events_written_total{agent_id="002",agent_name="win \"lab\"\\pc",output="firewall"} 0
+# HELP wazuh_agent_buffer_messages Messages waiting in the agent's client buffer.
+# TYPE wazuh_agent_buffer_messages gauge
+wazuh_agent_buffer_messages{agent_id="001",agent_name="node-a"} 3
+wazuh_agent_buffer_messages{agent_id="002",agent_name="win \"lab\"\\pc"} 0
+wazuh_agent_buffer_messages{agent_id="006",agent_name="flaky-box"} 0
+# HELP wazuh_agent_buffer_enabled Whether the agent's anti-flooding buffer is enabled.
+# TYPE wazuh_agent_buffer_enabled gauge
+wazuh_agent_buffer_enabled{agent_id="001",agent_name="node-a"} 1
+wazuh_agent_buffer_enabled{agent_id="002",agent_name="win \"lab\"\\pc"} 0
+wazuh_agent_buffer_enabled{agent_id="006",agent_name="flaky-box"} 1
+# HELP wazuh_agent_messages_generated_total Messages generated by the agent since it started.
+# TYPE wazuh_agent_messages_generated_total counter
+wazuh_agent_messages_generated_total{agent_id="001",agent_name="node-a"} 5123
+wazuh_agent_messages_generated_total{agent_id="002",agent_name="win \"lab\"\\pc"} 800
+# HELP wazuh_agent_messages_sent_total Messages the agent sent since it started.
+# TYPE wazuh_agent_messages_sent_total counter
+wazuh_agent_messages_sent_total{agent_id="001",agent_name="node-a"} 5120
+wazuh_agent_messages_sent_total{agent_id="002",agent_name="win \"lab\"\\pc"} 799
+# HELP wazuh_agent_last_ack_timestamp_seconds Last ACK the agent received from the manager.
+# TYPE wazuh_agent_last_ack_timestamp_seconds gauge
+wazuh_agent_last_ack_timestamp_seconds{agent_id="001",agent_name="node-a"} 1797245938.0
+# HELP wazuh_agent_logcollector_events_total Events read per log location.
+# TYPE wazuh_agent_logcollector_events_total counter
+wazuh_agent_logcollector_events_total{agent_id="001",agent_name="node-a",location="journald"} 4100
+wazuh_agent_logcollector_events_total{agent_id="001",agent_name="node-a",location="/var/log/nginx/access.log"} 25
+wazuh_agent_logcollector_events_total{agent_id="002",agent_name="win \"lab\"\\pc",location="Microsoft-Windows-Sysmon/Operational"} 700
+wazuh_agent_logcollector_events_total{agent_id="002",agent_name="win \"lab\"\\pc",location="C:\\ProgramData\\app\\log \"x\".txt"} 3
+# HELP wazuh_agent_logcollector_bytes_total Bytes read per log location.
+# TYPE wazuh_agent_logcollector_bytes_total counter
+wazuh_agent_logcollector_bytes_total{agent_id="001",agent_name="node-a",location="journald"} 912345
+wazuh_agent_logcollector_bytes_total{agent_id="001",agent_name="node-a",location="/var/log/nginx/access.log"} 4096
+wazuh_agent_logcollector_bytes_total{agent_id="002",agent_name="win \"lab\"\\pc",location="Microsoft-Windows-Sysmon/Operational"} 1500000
+wazuh_agent_logcollector_bytes_total{agent_id="002",agent_name="win \"lab\"\\pc",location="C:\\ProgramData\\app\\log \"x\".txt"} 99
+# HELP wazuh_agent_logcollector_drops_total Events dropped per log location and target.
+# TYPE wazuh_agent_logcollector_drops_total counter
+wazuh_agent_logcollector_drops_total{agent_id="001",agent_name="node-a",location="journald",target="agent"} 0
+wazuh_agent_logcollector_drops_total{agent_id="001",agent_name="node-a",location="/var/log/nginx/access.log",target="agent"} 2
+wazuh_agent_logcollector_drops_total{agent_id="001",agent_name="node-a",location="/var/log/nginx/access.log",target="secondary"} 0
+wazuh_agent_logcollector_drops_total{agent_id="002",agent_name="win \"lab\"\\pc",location="Microsoft-Windows-Sysmon/Operational",target="agent"} 0
+wazuh_agent_logcollector_drops_total{agent_id="002",agent_name="win \"lab\"\\pc",location="C:\\ProgramData\\app\\log \"x\".txt",target="agent"} 1
+# HELP wazuh_agent_sca_score SCA policy score (percent of checks passed).
+# TYPE wazuh_agent_sca_score gauge
+wazuh_agent_sca_score{agent_id="001",agent_name="node-a",policy_id="cis_ubuntu24-04"} 62
+wazuh_agent_sca_score{agent_id="002",agent_name="win \"lab\"\\pc",policy_id="cis_win2022"} 41
+# HELP wazuh_agent_sca_checks SCA checks by result.
+# TYPE wazuh_agent_sca_checks gauge
+wazuh_agent_sca_checks{agent_id="001",agent_name="node-a",policy_id="cis_ubuntu24-04",result="pass"} 120
+wazuh_agent_sca_checks{agent_id="001",agent_name="node-a",policy_id="cis_ubuntu24-04",result="fail"} 70
+wazuh_agent_sca_checks{agent_id="001",agent_name="node-a",policy_id="cis_ubuntu24-04",result="invalid"} 5
+wazuh_agent_sca_checks{agent_id="002",agent_name="win \"lab\"\\pc",policy_id="cis_win2022",result="pass"} 150
+wazuh_agent_sca_checks{agent_id="002",agent_name="win \"lab\"\\pc",policy_id="cis_win2022",result="fail"} 210
+# HELP wazuh_agent_sca_last_scan_timestamp_seconds End of the last SCA scan.
+# TYPE wazuh_agent_sca_last_scan_timestamp_seconds gauge
+wazuh_agent_sca_last_scan_timestamp_seconds{agent_id="001",agent_name="node-a",policy_id="cis_ubuntu24-04"} 1797238812.0
+# HELP wazuh_exporter_agent_errors Per-agent sections that failed this cycle.
+# TYPE wazuh_exporter_agent_errors gauge
+wazuh_exporter_agent_errors{agent_id="006",agent_name="flaky-box",section="agent_sca"} 1
+# HELP wazuh_exporter_collect_success Whether the last collection from a source succeeded.
+# TYPE wazuh_exporter_collect_success gauge
+wazuh_exporter_collect_success{source="api"} 1
+wazuh_exporter_collect_success{source="indexer"} 1
+# HELP wazuh_exporter_collect_duration_seconds Duration of the last collection from a source.
+# TYPE wazuh_exporter_collect_duration_seconds gauge
+wazuh_exporter_collect_duration_seconds{source="api"} 0
+wazuh_exporter_collect_duration_seconds{source="indexer"} 0
+# HELP wazuh_exporter_collect_errors_total Failed collections per source.
+# TYPE wazuh_exporter_collect_errors_total counter
+wazuh_exporter_collect_errors_total{source="api"} 0
+wazuh_exporter_collect_errors_total{source="indexer"} 0
+# HELP wazuh_alerts_recent_window_seconds Look-back window of the wazuh_alerts_recent* metrics.
+# TYPE wazuh_alerts_recent_window_seconds gauge
+wazuh_alerts_recent_window_seconds 3600
+# HELP wazuh_alerts_recent Alerts in the look-back window by rule level.
+# TYPE wazuh_alerts_recent gauge
+wazuh_alerts_recent{level="3"} 812
+wazuh_alerts_recent{level="5"} 120
+wazuh_alerts_recent{level="7"} 9
+wazuh_alerts_recent{level="12"} 1
+# HELP wazuh_alerts_recent_by_agent Alerts in the look-back window, top 20 agents.
+# TYPE wazuh_alerts_recent_by_agent gauge
+wazuh_alerts_recent_by_agent{agent_name="node-a"} 700
+wazuh_alerts_recent_by_agent{agent_name="win \"lab\"\\pc"} 200
+wazuh_alerts_recent_by_agent{agent_name="wazuh-manager"} 42
+# HELP wazuh_alerts_recent_by_rule Alerts in the look-back window, top 20 rules.
+# TYPE wazuh_alerts_recent_by_rule gauge
+wazuh_alerts_recent_by_rule{rule_id="5501",level="3",description="PAM: Login session opened."} 300
+wazuh_alerts_recent_by_rule{rule_id="100201",level="12",description="ModSecurity: \"SQLi\" in C:\\path\nsecond line – ünïcode"} 5
+wazuh_alerts_recent_by_rule{rule_id="999",level="",description=""} 1
+# HELP wazuh_alerts_recent_by_mitre_tactic Alerts in the look-back window by MITRE tactic.
+# TYPE wazuh_alerts_recent_by_mitre_tactic gauge
+wazuh_alerts_recent_by_mitre_tactic{tactic="Defense Evasion"} 20
+wazuh_alerts_recent_by_mitre_tactic{tactic="Credential Access"} 3
+# HELP wazuh_alerts_recent_by_group Alerts in the look-back window, top 20 rule groups.
+# TYPE wazuh_alerts_recent_by_group gauge
+wazuh_alerts_recent_by_group{group="syslog"} 800
+wazuh_alerts_recent_by_group{group="pam"} 300
+wazuh_alerts_recent_by_group{group="web"} 30
+# HELP wazuh_vulnerabilities Open vulnerabilities detected by severity.
+# TYPE wazuh_vulnerabilities gauge
+wazuh_vulnerabilities{severity="Medium"} 120
+wazuh_vulnerabilities{severity="High"} 40
+wazuh_vulnerabilities{severity="Low"} 7
+wazuh_vulnerabilities{severity="Critical"} 2
+# HELP wazuh_agent_vulnerabilities Open vulnerabilities per agent by severity.
+# TYPE wazuh_agent_vulnerabilities gauge
+wazuh_agent_vulnerabilities{agent_name="node-a",severity="Medium"} 110
+wazuh_agent_vulnerabilities{agent_name="node-a",severity="High"} 38
+wazuh_agent_vulnerabilities{agent_name="node-a",severity="Critical"} 2
+wazuh_agent_vulnerabilities{agent_name="win \"lab\"\\pc",severity="Medium"} 10
+wazuh_agent_vulnerabilities{agent_name="win \"lab\"\\pc",severity="Low"} 7
+wazuh_agent_vulnerabilities{agent_name="win \"lab\"\\pc",severity="High"} 2
+# HELP wazuh_exporter_last_collect_timestamp_seconds When the cached snapshot was taken.
+# TYPE wazuh_exporter_last_collect_timestamp_seconds gauge
+wazuh_exporter_last_collect_timestamp_seconds 0

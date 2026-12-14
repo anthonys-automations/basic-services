@@ -1,0 +1,240 @@
+{
+ "wazuh-alerts-*": {
+  "took": 5,
+  "timed_out": false,
+  "_shards": {
+   "total": 3,
+   "successful": 3,
+   "skipped": 0,
+   "failed": 0
+  },
+  "hits": {
+   "total": {
+    "value": 10000,
+    "relation": "gte"
+   },
+   "max_score": null,
+   "hits": []
+  },
+  "aggregations": {
+   "level": {
+    "doc_count_error_upper_bound": 0,
+    "sum_other_doc_count": 0,
+    "buckets": [
+     {
+      "key": 3,
+      "doc_count": 812
+     },
+     {
+      "key": 5,
+      "doc_count": 120
+     },
+     {
+      "key": 7,
+      "doc_count": 9
+     },
+     {
+      "key": 12,
+      "doc_count": 1
+     }
+    ]
+   },
+   "agent": {
+    "doc_count_error_upper_bound": 0,
+    "sum_other_doc_count": 0,
+    "buckets": [
+     {
+      "key": "node-a",
+      "doc_count": 700
+     },
+     {
+      "key": "win \"lab\"\\pc",
+      "doc_count": 200
+     },
+     {
+      "key": "wazuh-manager",
+      "doc_count": 42
+     }
+    ]
+   },
+   "rule": {
+    "doc_count_error_upper_bound": 0,
+    "sum_other_doc_count": 3,
+    "buckets": [
+     {
+      "key": "5501",
+      "doc_count": 300,
+      "d": {
+       "hits": {
+        "total": {
+         "value": 300,
+         "relation": "eq"
+        },
+        "max_score": 1.0,
+        "hits": [
+         {
+          "_index": "wazuh-alerts-4.x-2026.12.14",
+          "_id": "a1",
+          "_score": 1.0,
+          "_source": {
+           "rule": {
+            "description": "PAM: Login session opened.",
+            "level": 3
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "100201",
+      "doc_count": 5,
+      "d": {
+       "hits": {
+        "total": {
+         "value": 5,
+         "relation": "eq"
+        },
+        "max_score": 1.0,
+        "hits": [
+         {
+          "_index": "wazuh-alerts-4.x-2026.12.14",
+          "_id": "a2",
+          "_score": 1.0,
+          "_source": {
+           "rule": {
+            "description": "ModSecurity: \"SQLi\" in C:\\path\nsecond line – ünïcode",
+            "level": 12
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "key": "999",
+      "doc_count": 1
+     }
+    ]
+   },
+   "tactic": {
+    "doc_count_error_upper_bound": 0,
+    "sum_other_doc_count": 0,
+    "buckets": [
+     {
+      "key": "Defense Evasion",
+      "doc_count": 20
+     },
+     {
+      "key": "Credential Access",
+      "doc_count": 3
+     }
+    ]
+   },
+   "group": {
+    "doc_count_error_upper_bound": 0,
+    "sum_other_doc_count": 0,
+    "buckets": [
+     {
+      "key": "syslog",
+      "doc_count": 800
+     },
+     {
+      "key": "pam",
+      "doc_count": 300
+     },
+     {
+      "key": "web",
+      "doc_count": 30
+     }
+    ]
+   }
+  }
+ },
+ "wazuh-states-vulnerabilities-*": {
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+   "total": 1,
+   "successful": 1,
+   "skipped": 0,
+   "failed": 0
+  },
+  "hits": {
+   "total": {
+    "value": 169,
+    "relation": "eq"
+   },
+   "max_score": null,
+   "hits": []
+  },
+  "aggregations": {
+   "severity": {
+    "buckets": [
+     {
+      "key": "Medium",
+      "doc_count": 120
+     },
+     {
+      "key": "High",
+      "doc_count": 40
+     },
+     {
+      "key": "Low",
+      "doc_count": 7
+     },
+     {
+      "key": "Critical",
+      "doc_count": 2
+     }
+    ]
+   },
+   "agent": {
+    "buckets": [
+     {
+      "key": "node-a",
+      "doc_count": 150,
+      "severity": {
+       "buckets": [
+        {
+         "key": "Medium",
+         "doc_count": 110
+        },
+        {
+         "key": "High",
+         "doc_count": 38
+        },
+        {
+         "key": "Critical",
+         "doc_count": 2
+        }
+       ]
+      }
+     },
+     {
+      "key": "win \"lab\"\\pc",
+      "doc_count": 19,
+      "severity": {
+       "buckets": [
+        {
+         "key": "Medium",
+         "doc_count": 10
+        },
+        {
+         "key": "Low",
+         "doc_count": 7
+        },
+        {
+         "key": "High",
+         "doc_count": 2
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

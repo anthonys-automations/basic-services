@@ -25,6 +25,7 @@ jobs:
       devbox: ${{ steps.changes.outputs.devbox }}
       nextcloud: ${{ steps.changes.outputs.nextcloud }}
       nginx-modsecurity: ${{ steps.changes.outputs.nginx-modsecurity }}
+      wazuh-exporter: ${{ steps.changes.outputs.wazuh-exporter }}
     
     steps:
       - name: Checkout repository
@@ -53,6 +54,8 @@ jobs:
               - 'nextcloud/**'
             nginx-modsecurity:
               - 'nginx-modsecurity/**'
+            wazuh-exporter:
+              - 'wazuh-exporter/**'
 
   build-exim:
     needs: detect-changes
@@ -102,9 +105,15 @@ jobs:
     uses: ./.github/workflows/build-nginx-modsecurity.yml
     secrets: inherit
 
+  build-wazuh-exporter:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.wazuh-exporter == 'true'
+    uses: ./.github/workflows/build-wazuh-exporter.yml
+    secrets: inherit
+
   summary:
     runs-on: ubuntu-latest
-    needs: [detect-changes, build-exim, build-postfix, build-tinyproxy, build-transmission, build-sandbox-browser, build-devbox, build-nextcloud, build-nginx-modsecurity]
+    needs: [detect-changes, build-exim, build-postfix, build-tinyproxy, build-transmission, build-sandbox-browser, build-devbox, build-nextcloud, build-nginx-modsecurity, build-wazuh-exporter]
     if: always()
     
     steps:
@@ -120,6 +129,7 @@ jobs:
           echo "- **devbox:** ${{ needs.detect-changes.outputs.devbox }}" >> $GITHUB_STEP_SUMMARY
           echo "- **nextcloud:** ${{ needs.detect-changes.outputs.nextcloud }}" >> $GITHUB_STEP_SUMMARY
           echo "- **nginx-modsecurity:** ${{ needs.detect-changes.outputs.nginx-modsecurity }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **wazuh-exporter:** ${{ needs.detect-changes.outputs.wazuh-exporter }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Build Status" >> $GITHUB_STEP_SUMMARY
           echo "- **exim:** ${{ needs.build-exim.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
@@ -130,3 +140,4 @@ jobs:
           echo "- **devbox:** ${{ needs.build-devbox.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **nextcloud:** ${{ needs.build-nextcloud.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **nginx-modsecurity:** ${{ needs.build-nginx-modsecurity.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **wazuh-exporter:** ${{ needs.build-wazuh-exporter.result || 'skipped' }}" >> $GITHUB_STEP_SUMMARY
