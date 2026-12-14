@@ -106,6 +106,18 @@ publish in that case unless `ALLOW_DIRTY=1` is set — see below). For a binding
 audit record, pin and reason about the immutable **image digest**, not the env
 var or label alone.
 
+## Transmission runtime
+
+The [image entrypoint](transmission/entrypoint.sh) runs as `100:101`. Mount
+`settings.json` and the `dante.conf` template read-only at
+`/etc/transmission-daemon`, and provide writable `downloads` and
+`.config/transmission-daemon` directories under `/var/lib/transmission-daemon`.
+Managed settings override saved values on restart; other web UI settings persist.
+Set `SOCKS5_PROXY` and `SOCKS5_UDP` to `host:port` or `[IPv6]:port`.
+`CLUSTER_DNS` and `TRANSMISSION_LOG_LEVEL` (default `info`) are optional.
+When upgrading from the mounted script, pin the new image before removing
+the Kubernetes `command` override and script from the ConfigMap.
+
 ## Builds
 
 `.github/workflows/build-image.yml` is a reusable workflow; the per-service
