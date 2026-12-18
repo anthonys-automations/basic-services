@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.28
+# syntax=docker/dockerfile:1.29
 
 # The pinned Go toolchain: a static binary carries its standard library, so Go
 # releases are what a rebuild picks up. Renovate moves the tag and digest
