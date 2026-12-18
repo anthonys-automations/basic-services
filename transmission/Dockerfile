@@ -1,4 +1,4 @@
-FROM docker.io/anthonysautomations/dante-client:2026.12.03.1
+FROM docker.io/anthonysautomations/dante-client:2026.12.13.1
 
 RUN apk update && apk add --no-cache transmission-daemon jq
 
