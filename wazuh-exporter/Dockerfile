@@ -1,9 +1,9 @@
-# syntax=docker/dockerfile:1.28
+# syntax=docker/dockerfile:1.29
 
 # The Python runtime the exporter has always run on (the k8s-infra sidecar's
 # image). Renovate moves the tag and digest together; it must stay the first
 # FROM: the release workflow records it as the base image.
-FROM python:3.15.2-alpine3.24@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd AS base
+FROM python:3.15.3-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1 AS base
 
 FROM base AS image
 # WORKDIR creates /app as 0755; a COPY --chmod would apply its mode to the new directory too.
