@@ -1,23 +1,23 @@
-# syntax=docker/dockerfile:1.28
+# syntax=docker/dockerfile:1.29
 
 # Source pins. Renovate moves each *_VERSION tag together with the commit it
 # points at (*_COMMIT); the build refuses a tag that resolves to another commit.
 # renovate: datasource=github-tags depName=owasp-modsecurity/ModSecurity
-ARG MODSECURITY_VERSION=v3.0.17
-ARG MODSECURITY_COMMIT=1925753989ccce977cdaae417b55c9726c7cf02c
+ARG MODSECURITY_VERSION=v3.0.19
+ARG MODSECURITY_COMMIT=3e7c72a5da28805b9b39b1f08da86eebe4b48aa1
 # renovate: datasource=github-tags depName=owasp-modsecurity/ModSecurity-nginx
-ARG MODSECURITY_NGINX_VERSION=v1.0.4
-ARG MODSECURITY_NGINX_COMMIT=3f4b57df10ce43b1f1c722141f7621dc64838be8
+ARG MODSECURITY_NGINX_VERSION=v1.0.6
+ARG MODSECURITY_NGINX_COMMIT=a09a58221eff802d6afd61665fa248cc20a74152
 # renovate: datasource=github-tags depName=coreruleset/coreruleset
-ARG CRS_VERSION=v4.31.0
-ARG CRS_COMMIT=af4996c059bb1bdfc269f685b5c816d33027f242
+ARG CRS_VERSION=v4.32.0
+ARG CRS_COMMIT=8721d76b6a308862871bf9ce7f00f4886a49da10
 # renovate: datasource=github-tags depName=coreruleset/nextcloud-rule-exclusions-plugin
 ARG NEXTCLOUD_PLUGIN_VERSION=v1.8.1
 ARG NEXTCLOUD_PLUGIN_COMMIT=7a61167690fd69af95b64e34d39c8737f4ddca96
 
 # The NGF data plane image. Its tag is also the release version of this image,
 # and it must stay the first FROM: the release workflow reads it from there.
-FROM ghcr.io/nginx/nginx-gateway-fabric/nginx:2.8.1@sha256:20682e5ea9263d914ffd032bea14bf83a5c284f23f079647b269205297bbc3e6 AS base
+FROM ghcr.io/nginx/nginx-gateway-fabric/nginx:2.9.2@sha256:e9b59a26f1aabc542ab363f4142911f0a631f20d53fbf385f78fcee636cdb389 AS base
 
 # Everything is compiled inside the base image itself, so the module and
 # libmodsecurity always match its exact NGINX version, configure arguments,

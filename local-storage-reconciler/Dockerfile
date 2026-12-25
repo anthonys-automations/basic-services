@@ -1,10 +1,10 @@
-# syntax=docker/dockerfile:1.28
+# syntax=docker/dockerfile:1.29
 
 # The pinned Go toolchain: a static binary carries its standard library, so Go
 # releases are what a rebuild picks up. Renovate moves the tag and digest
 # together; it must stay the first FROM: the release workflow records it as the
 # base image. Debian rather than Alpine so the verify stage can run -race.
-FROM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS build
+FROM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS build
 ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local \
     GOFLAGS=-mod=readonly
