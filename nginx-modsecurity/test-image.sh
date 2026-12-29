@@ -122,6 +122,11 @@ memory() {
     done
 }
 
+# The base is compared against below, but a buildx container builder pulls it
+# into BuildKit only. Pull it up front: an implicit pull from `docker run` would
+# put its progress messages into the captured output.
+docker pull -q "${base}" >/dev/null
+
 # 1. Same NGINX build as the base.
 [[ "$(docker run --rm --entrypoint nginx "${image}" -V 2>&1)" == "$(docker run --rm --entrypoint nginx "${base}" -V 2>&1)" ]] \
     || fail "nginx -V differs from ${base}"
