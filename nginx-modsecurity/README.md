@@ -46,9 +46,11 @@ Two ModSecurity merge rules matter here:
 - Every server loads exactly one rules file. A location that adds a second one
   under a server that already has one fails `nginx -t` with "Rule id: 200000
   is duplicated".
-- Within one context, the first value of a setting wins. Overrides such as
-  `SecRuleEngine On` therefore go *before* `modsecurity_rules_file` when both
+- Within one context, the last value of a setting wins. Overrides such as
+  `SecRuleEngine On` therefore go *after* `modsecurity_rules_file` when both
   sit in the same snippet. A location overrides its server either way.
+  (libmodsecurity before v3.0.19 let the first value win; see
+  [GHSA-rhq8-q449-6r57](https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-rhq8-q449-6r57).)
 
 The image defaults to `SecRuleEngine DetectionOnly`. The other changes from
 `modsecurity.conf-recommended` are:

@@ -4,8 +4,10 @@
 # source-only dependency never reaches the final image. Each tool gets its own
 # virtualenv: azure-cli, oci-cli and ansible pin overlapping libraries
 # differently and would otherwise fight over them. The stage shares the final
-# image's base, so the interpreter each venv links to is the same one.
-FROM mcr.microsoft.com/playwright:v1.66.1-noble AS python-tools
+# image's base, so the interpreter each venv links to is the same one. The
+# resolute (Ubuntu 26.04) variant is used for its Python 3.14: current ansible
+# releases need Python 3.13 or later, which noble does not ship.
+FROM mcr.microsoft.com/playwright:v1.66.1-resolute AS python-tools
 
 # renovate: datasource=pypi depName=azure-cli
 ARG AZURE_CLI_VERSION=2.94.1
@@ -26,7 +28,7 @@ RUN python3 -m venv /opt/venvs/ansible \
 
 # Playwright's maintained image supplies compatible Chromium, Firefox, Node.js,
 # and the OS libraries required to automate both browsers.
-FROM mcr.microsoft.com/playwright:v1.66.1-noble
+FROM mcr.microsoft.com/playwright:v1.66.1-resolute
 
 # renovate: datasource=github-tags depName=aws/aws-cli
 ARG AWS_CLI_VERSION=2.44.9

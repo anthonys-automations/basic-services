@@ -1,8 +1,8 @@
 diff --git a/src/request_body_processor/multipart.cc b/src/request_body_processor/multipart.cc
-index 76c40dd..dd4ea9c 100644
+index b21ff81b..df6420cc 100644
 --- a/src/request_body_processor/multipart.cc
 +++ b/src/request_body_processor/multipart.cc
-@@ -1253,7 +1253,19 @@ int Multipart::multipart_complete(std::string *error) {
+@@ -1812,7 +1812,19 @@ int Multipart::multipart_complete(std::string *error) {
                  }
              }
  
@@ -22,12 +22,12 @@ index 76c40dd..dd4ea9c 100644
 +            } else if (m_is_complete == 0) {
                  ms_dbg_a(m_transaction, 1,
                      "Multipart: Final boundary missing.");
-                 error->assign("Multipart: Final boundary missing.");
+                 /* keep the error of a processing step that failed; a
 diff --git a/src/transaction.cc b/src/transaction.cc
-index 792ac0b..8cf9a0a 100644
+index c154ce8c..76a36e35 100644
 --- a/src/transaction.cc
 +++ b/src/transaction.cc
-@@ -906,18 +906,26 @@ int Transaction::requestBodyFromFile(const char *path) {
+@@ -1136,18 +1136,27 @@ int Transaction::requestBodyFromFile(const char *path) {
      }
  
      request_body.seekg(0, std::ios::end);
@@ -36,7 +36,8 @@ index 792ac0b..8cf9a0a 100644
 +     * One byte past SecRequestBodyLimit is enough for appendRequestBody() to
 +     * apply SecRequestBodyLimitAction; do not load large uploads in full.
 +     */
-+    uint64_t limit = this->m_rules->m_requestBodyLimit.m_value;
++    const uint64_t limit = bodyLimit(this->m_rules->m_requestBodyLimit,
++        kRequestBodyDefaultLimit);
 +    if (size > 0 && limit > 0 && static_cast<uint64_t>(size) > limit) {
 +        size = static_cast<std::streamoff>(limit + 1);
 +    }

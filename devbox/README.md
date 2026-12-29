@@ -91,7 +91,9 @@ To manage the identity yourself, mount a directory containing
 - **Reaching a dev server or a callback:** `ssh -L 8080:localhost:8080 …`.
 - **Extra tools:** `npm install -g` goes to `~/.local` (on `PATH` from the next
   login). Ubuntu's Python refuses user-wide `pip install`; create a venv under
-  the home directory instead.
+  the home directory instead. A venv is tied to the Python minor version it
+  was created with, so recreate it when an image upgrade moves the system
+  Python (Ubuntu 26.04 base: Python 3.14).
 - **Browsers:** `chromium --headless …`, `firefox --headless …`, or Playwright
   from Node. Chromium falls back to `--no-sandbox` where user namespaces are
   unavailable, leaving the container as the isolation boundary. The interactive
