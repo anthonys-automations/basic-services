@@ -38,10 +38,9 @@
     },
     {
       "customType": "regex",
-      "description": "Keep the sandbox-browser and devbox Playwright npm package aligned with its base image tag. The npm registry and the MCR tag list release independently, so looking this up on the npm datasource would let the two pins drift to different versions; Playwright resolves browsers by revision, so that drift builds cleanly and only fails at runtime. Driving this pin from the same docker tag list as the FROM line (with the 'v'/'-noble' decoration stripped) means both updates resolve to the same version or neither moves.",
+      "description": "Keep the sandbox-browser Playwright npm package aligned with its base image tag. The npm registry and the MCR tag list release independently, so looking this up on the npm datasource would let the two pins drift to different versions; Playwright resolves browsers by revision, so that drift builds cleanly and only fails at runtime. Driving this pin from the same docker tag list as the FROM line (with the 'v'/'-noble' decoration stripped) means both updates resolve to the same version or neither moves.",
       "managerFilePatterns": [
-        "/^sandbox-browser\\/Dockerfile$/",
-        "/^devbox\\/Dockerfile$/"
+        "/^sandbox-browser\\/Dockerfile$/"
       ],
       "matchStrings": [
         "playwright@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
@@ -49,6 +48,19 @@
       "depNameTemplate": "mcr.microsoft.com/playwright",
       "datasourceTemplate": "docker",
       "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)-noble$"
+    },
+    {
+      "customType": "regex",
+      "description": "The same alignment for devbox, whose base is the -resolute (Ubuntu 26.04) variant for its newer Python. Kept separate from sandbox-browser so each npm pin follows the tag list of its own base variant: a release published for one Ubuntu variant before the other cannot move a pin ahead of its FROM line.",
+      "managerFilePatterns": [
+        "/^devbox\\/Dockerfile$/"
+      ],
+      "matchStrings": [
+        "playwright@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "mcr.microsoft.com/playwright",
+      "datasourceTemplate": "docker",
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)-resolute$"
     },
     {
       "customType": "regex",
