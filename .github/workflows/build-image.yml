@@ -178,7 +178,10 @@ jobs:
       - name: Upload digest
         uses: actions/upload-artifact@v4
         with:
-          name: digest-${{ matrix.arch }}
+          # Artifact names are shared by every call of this workflow in one run
+          # (ci.yml builds each changed service in the same run), so they must
+          # carry the service, or publish picks up another service's digests.
+          name: digest-${{ inputs.service }}-${{ matrix.arch }}
           path: /tmp/digests/*
           if-no-files-found: error
           retention-days: 1
@@ -194,7 +197,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: /tmp/digests
-          pattern: digest-*
+          pattern: digest-${{ inputs.service }}-*
           merge-multiple: true
 
       - name: Login to DockerHub
