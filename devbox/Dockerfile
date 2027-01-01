@@ -31,7 +31,7 @@ RUN python3 -m venv /opt/venvs/ansible \
 FROM mcr.microsoft.com/playwright:v1.66.1-resolute
 
 # renovate: datasource=github-tags depName=aws/aws-cli
-ARG AWS_CLI_VERSION=2.44.9
+ARG AWS_CLI_VERSION=2.44.11
 # renovate: datasource=github-releases depName=hashicorp/terraform extractVersion=^v(?<version>.+)$
 ARG TERRAFORM_VERSION=1.17.3
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
